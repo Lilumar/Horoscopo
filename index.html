@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astral: tu horóscopo de la semana y compatibilidad</title>
+<meta name="description" content="Horóscopo semanal de los 12 signos, calculadora de compatibilidad y el cielo de la semana. Vuelve cada lunes.">
+<style>
+:root{--bg:#070a1c;--card:rgba(20,24,56,.72);--line:rgba(190,170,255,.22);--tx:#ece9ff;--mut:#a9a6cf;--gold:#f6d98b;--vio:#a78bfa;--pink:#f0a6ca}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#2a1b5e 0%,transparent 60%),radial-gradient(900px 600px at -10% 30%,#10285a 0%,transparent 55%),var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px}
+header{padding-top:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:600 20px Georgia,serif;letter-spacing:.14em;color:var(--gold)}
+.streak{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 11px;background:var(--card)}
+.hero{text-align:center;padding:38px 0 18px}
+.kick{color:var(--pink);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+h1{font:600 clamp(32px,9vw,52px)/1.08 Georgia,serif;margin:10px 0 12px;background:linear-gradient(90deg,#fff,var(--gold) 60%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:0 auto;max-width:520px}
+.cta{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:99px;background:linear-gradient(90deg,#7c5cf0,#c06cd8);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px}
+section{margin:30px 0}
+h2{font:600 24px Georgia,serif;margin:0 0 4px;color:var(--gold)}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(6px)}
+.today{display:grid;gap:10px}
+.today b{color:var(--gold)}
+.pill{display:inline-block;font-size:12px;color:var(--vio);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-right:6px}
+.sky{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sky .card{padding:14px;text-align:center}.sky .big{font-size:32px;display:block;line-height:1.2}.sky small{display:block;color:var(--mut);font-size:13px}
+.countdown{grid-column:1/-1;text-align:center}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sign{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px;color:var(--tx);cursor:pointer;font:inherit;text-align:center}
+.sign .g{font-size:30px;display:block;color:var(--gold)}.sign small{color:var(--mut);font-size:11px}
+.sign[aria-pressed=true]{outline:2px solid var(--vio);background:rgba(124,92,240,.25)}
+#reading{margin-top:14px;display:none}
+#reading h3{margin:0;font:600 22px Georgia,serif}
+#reading .dates{color:var(--mut);font-size:13px;margin-bottom:8px}
+.area{margin:12px 0 0}.area b{display:block;color:var(--pink);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.lucky{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stars5{color:var(--gold);letter-spacing:2px}
+.compat{display:grid;gap:10px}
+select{width:100%;padding:12px;border-radius:12px;background:#0f1330;color:var(--tx);border:1px solid var(--line);font:inherit}
+.meter{height:12px;border-radius:9px;background:#161b44;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c5cf0,var(--pink),var(--gold));transition:width .9s}
+#score{font:600 44px Georgia,serif;color:var(--gold)}
+#result{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--tx);font:inherit;cursor:pointer}
+.ad{display:none}.ads-on .ad{display:block;min-height:100px;border:1px dashed var(--line);border-radius:12px;margin:24px 0;text-align:center;color:var(--mut);font-size:12px;padding:10px}
+footer{padding:20px 18px 50px;color:var(--mut);font-size:12px;text-align:center}
+footer a{color:var(--mut)}
+@media(min-width:620px){.signs{grid-template-columns:repeat(4,1fr)}.compat{grid-template-columns:1fr 1fr}.compat .full{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<header><span class="logo">✦ ASTRAL</span><span class="streak" id="streak">✦ Primera visita</span></header>
+<main>
+<div class="hero">
+  <div class="kick">Semana del 30 nov al 6 dic · 2026</div>
+  <h1>Lo que dicen los astros esta semana</h1>
+  <p>Tu horóscopo semanal, la energía de cada día y la compatibilidad con quien tú quieras. Se renueva cada lunes.</p>
+  <a class="cta" href="#signos">Leer mi horóscopo</a>
+</div>
+
+<div class="ad" data-slot="top">Espacio publicitario</div>
+
+<section>
+  <h2>Tu energía de hoy</h2>
+  <p class="sub" id="todaydate"></p>
+  <div class="card today" id="today"></div>
+</section>
+
+<section>
+  <h2>El cielo de la semana</h2>
+  <p class="sub">Alineación y fase lunar, en lenguaje claro.</p>
+  <div class="sky">
+    <div class="card"><span class="big">☉</span><b>Sol en Sagitario</b><small>Hasta el 21 de diciembre. Ganas de moverse, de decir lo que se piensa, de empezar cosas.</small></div>
+    <div class="card"><span class="big" id="moonicon">☾</span><b id="moonname">Luna menguante</b><small id="moontxt">Buena semana para soltar lo que pesa.</small></div>
+    <div class="card countdown"><b id="cd"></b><small>Cada luna nueva es un buen momento para fijar una intención. Vuelve el lunes para el cielo de la semana siguiente.</small></div>
+  </div>
+</section>
+
+<section id="signos">
+  <h2>Horóscopo semanal</h2>
+  <p class="sub">Toca tu signo. Lo recordamos para tu próxima visita.</p>
+  <div class="signs" id="signs"></div>
+  <div class="card" id="reading" aria-live="polite"></div>
+</section>
+
+<div class="ad" data-slot="mid">Espacio publicitario</div>
+
+<section>
+  <h2>Compatibilidad de pareja</h2>
+  <p class="sub">Elige dos signos y mira cómo encajan en amor, amistad y convivencia.</p>
+  <div class="card compat">
+    <label>Tu signo<select id="a"></select></label>
+    <label>Su signo<select id="b"></select></label>
+    <button class="cta full" id="go" type="button" style="margin:4px 0 0">Ver compatibilidad</button>
+    <div id="result" class="full">
+      <div id="score">0%</div>
+      <div class="meter"><i id="bar"></i></div>
+      <h3 id="rtitle" style="margin:8px 0 4px;font:600 20px Georgia,serif"></h3>
+      <p id="rtxt" style="margin:0"></p>
+      <div class="area"><b>Amor</b><span id="rlove"></span></div>
+      <div class="area"><b>Amistad</b><span id="rfr"></span></div>
+      <div class="area"><b>Consejo</b><span id="rtip"></span></div>
+      <div class="row"><button class="btn" id="share" type="button">Copiar para compartir</button><span id="copied" style="color:var(--mut);align-self:center;font-size:13px"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad" data-slot="bottom">Espacio publicitario</div>
+</main>
+<footer>
+  Astral es un servicio de entretenimiento. Los horóscopos no sustituyen el consejo médico, legal ni económico.<br>
+  Se renueva cada lunes.
+</footer>
+<script>
+const ADS_ENABLED=false; // cambiar a true cuando haya cuenta de anuncios y banner de cookies
+if(ADS_ENABLED)document.body.classList.add('ads-on');
+
+const S=[
+["Aries","♈","Fuego","21 mar - 19 abr",
+ "Con el Sol en Sagitario, otro signo de fuego, te sobra energía. Úsala pronto: el martes y el miércoles te salen bien las conversaciones difíciles.",
+ "Alguien te mira más de lo que crees. Si tienes pareja, propón un plan distinto; si no, di que sí a una invitación inesperada.",
+ "Una propuesta que lleva días parada se desbloquea. No firmes nada con prisas el viernes.",
+ 4,"7","Rojo","Respira antes de contestar un mensaje que te irrita."],
+["Tauro","♉","Tierra","20 abr - 20 may",
+ "Semana de poner orden. El cuerpo te pide rutina y descanso, y te lo vas a dar.",
+ "Te apetece cariño sencillo: cena en casa, manta y conversación. Una charla pendiente se arregla con honestidad tranquila.",
+ "Revisa gastos pequeños. Descubrirás una suscripción o un pago que ya no te sirve.",
+ 3,"6","Verde","Date un capricho barato, pero que sea de verdad tuyo."],
+["Géminis","♊","Aire","21 may - 20 jun",
+ "Mucha conversación y mil ideas. El reto es elegir una y terminarla.",
+ "Un mensaje de alguien del pasado puede removerte. Tú decides si contestas, no hay prisa.",
+ "El jueves llega información útil por un contacto casual. Apunta todo.",
+ 4,"5","Amarillo","Haz una lista de tres cosas y no abras la cuarta."],
+["Cáncer","♋","Agua","21 jun - 22 jul",
+ "Estás sensible y con la intuición afinada. Confía en esa primera impresión.",
+ "Tu círculo cercano te necesita, pero tú también. Pide ayuda sin disculparte.",
+ "Buen momento para hablar de dinero o de horarios con quien comparte contigo el trabajo.",
+ 3,"2","Plateado","Un paseo al atardecer te pone el ánimo en su sitio."],
+["Leo","♌","Fuego","23 jul - 22 ago",
+ "El Sol en Sagitario te favorece: te ven, te escuchan, te siguen. Aprovecha el fin de semana.",
+ "El encanto está en su punto. Cuidado con ganar la discusión y perder el momento.",
+ "Una idea tuya llama la atención de alguien con poder de decisión. Preséntala corta y clara.",
+ 5,"1","Dorado","Reconoce el mérito de otra persona en voz alta, te devolverá el doble."],
+["Virgo","♍","Tierra","23 ago - 22 sep",
+ "Tu cabeza va rápida y los detalles te importan más que nunca. Cuidado con la autoexigencia.",
+ "Menos análisis, más presencia. Quien está a tu lado agradece que dejes el móvil un rato.",
+ "Terminas tareas atrasadas y eso te libera. El miércoles es tu mejor día para decidir.",
+ 3,"9","Azul marino","Hoy vale con hacerlo bien, no perfecto."],
+["Libra","♎","Aire","23 sep - 22 oct",
+ "Semana social. Te conviene rodearte de gente que te sume y recortar planes que solo cumples por compromiso.",
+ "Una conversación sincera aclara una duda que arrastras. La balanza se inclina a tu favor.",
+ "Negociar te sale natural. Pide lo que de verdad quieres, no lo que crees que te van a dar.",
+ 4,"6","Rosa","Di que no a un plan sin dar una explicación larga."],
+["Escorpio","♏","Agua","23 oct - 21 nov",
+ "Con la Luna menguante, es semana de cerrar capítulos. Sueltas algo que ya no te sirve y se nota enseguida.",
+ "La intensidad sube. Si sientes celos, habla en vez de investigar.",
+ "Un asunto que estaba oculto sale a la luz y juega a tu favor.",
+ 3,"8","Granate","Escribe lo que quieres dejar atrás y rompe el papel."],
+["Sagitario","♐","Fuego","22 nov - 21 dic",
+ "Es tu temporada: el Sol está en tu signo y te da empuje, humor y ganas de abrir caminos. La luna nueva del 9 de diciembre es tu momento de fijar un objetivo.",
+ "Atraes sin esfuerzo. Quien te importa necesita saber lo que sientes, así que dilo claro.",
+ "Planes, viajes o estudios nuevos. Elige uno y da el primer paso esta semana.",
+ 5,"3","Púrpura","Escribe tu objetivo del año y ponlo donde lo veas cada día."],
+["Capricornio","♑","Tierra","22 dic - 19 ene",
+ "Constancia. No hace falta correr: tu avance lento se nota y te lo van a reconocer.",
+ "Cuesta pedir cariño, pero esta semana te sale. Una muestra pequeña vale más que un gran gesto.",
+ "Buen momento para planificar el cierre del año: presupuestos, metas y plazos realistas.",
+ 3,"4","Gris","Descansa el domingo sin culpa."],
+["Acuario","♒","Aire","20 ene - 18 feb",
+ "Tu cabeza va por delante del resto. Explícate con paciencia y encontrarás aliados.",
+ "Te atrae quien te sorprende. Mantén tu libertad, pero no desaparezcas sin avisar.",
+ "Un proyecto en grupo despega si repartes bien el papel de cada uno.",
+ 4,"11","Turquesa","Cuéntale a alguien una idea loca. Quizá no lo es tanto."],
+["Piscis","♓","Agua","19 feb - 20 mar",
+ "Creatividad alta y emociones a flor de piel. Cuida tus límites y duerme bien.",
+ "Escuchas mejor que nadie, pero esta semana te toca pedir que te escuchen a ti.",
+ "Tu intuición señala el camino. Si algo no te cuadra en una oferta, no insistas.",
+ 3,"12","Lila","Música, agua caliente y pantalla apagada una hora antes de dormir."]
+];
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+// racha de visitas semanales
+(function(){
+  const wk=Math.floor((Date.now()-new Date(2026,10,30).getTime())/(7*864e5));
+  const last=+store.get('astral_lastweek'),n=+store.get('astral_streak')||0;
+  let s=n;
+  if(store.get('astral_lastweek')===null)s=1;
+  else if(wk===last)s=n||1;
+  else if(wk===last+1)s=n+1;
+  else s=1;
+  store.set('astral_lastweek',wk);store.set('astral_streak',s);
+  $('streak').textContent=s>1?'✦ '+s+' semanas seguidas':'✦ Bienvenida, bienvenido';
+})();
+
+// energía del día
+const E=[
+["Luz","Un día para empezar algo pequeño.","Haz hoy la llamada que llevas días aplazando."],
+["Calma","El mundo va rápido, tú no tienes que ir a su ritmo.","Camina diez minutos sin móvil."],
+["Impulso","Tienes más fuerza de la que crees.","Di que sí a una cosa que te asusta un poco."],
+["Intuición","La primera sensación suele acertar.","Anota lo que sientes antes de decidir."],
+["Encuentro","Alguien cercano espera tu mensaje.","Escribe a quien hace tiempo que no oyes."],
+["Cierre","Soltar también es avanzar.","Ordena un cajón, una carpeta o una conversación."],
+["Suerte","Hoy los detalles juegan a tu favor.","Fíjate en las coincidencias, tienen algo que decirte."]
+];
+(function(){
+  const d=new Date(),k=Math.floor(d.getTime()/864e5);
+  const e=E[k%7],mine=store.get('astral_sign');
+  $('todaydate').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  $('today').innerHTML='<div><span class="pill">'+e[0]+'</span><span class="stars5">'+'★'.repeat(3+k%3)+'☆'.repeat(2-k%3)+'</span></div><div>'+e[1]+'</div><div><b>Gesto del día:</b> '+e[2]+'</div><div style="color:var(--mut);font-size:13px">Vuelve mañana: la energía cambia cada día.</div>';
+})();
+
+// fase lunar (aproximada)
+(function(){
+  const P=29.530588853,age=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)%P+P)%P;
+  const ph=age/P,names=[[.03,'Luna nueva','🌑','Momento de fijar una intención nueva.'],[.22,'Luna creciente','🌒','Va creciendo lo que empiezas ahora.'],[.28,'Cuarto creciente','🌓','Toca pasar a la acción.'],[.47,'Gibosa creciente','🌔','Ajusta detalles, ya casi está.'],[.53,'Luna llena','🌕','Emociones altas y cosas que salen a la luz.'],[.72,'Gibosa menguante','🌖','Da las gracias por lo que ha llegado.'],[.78,'Cuarto menguante','🌗','Buena semana para soltar lo que pesa.'],[.97,'Luna menguante','🌘','Descansa y cierra pendientes.'],[1.01,'Luna nueva','🌑','Momento de fijar una intención nueva.']];
+  const m=names.find(x=>ph<x[0]);
+  $('moonicon').textContent=m[2];$('moonname').textContent=m[1];$('moontxt').textContent=m[3];
+  const nm=new Date(Date.UTC(2026,11,9));
+  const days=Math.ceil((nm-Date.now())/864e5);
+  $('cd').textContent=days>0?'Luna nueva en '+days+' día'+(days>1?'s':'')+' · 9 de diciembre':'Luna nueva · 9 de diciembre';
+})();
+
+// signos
+const box=$('signs');
+S.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='sign';b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="g">'+s[1]+'</span>'+s[0]+'<br><small>'+s[3]+'</small>';
+  b.onclick=()=>show(i,true);box.appendChild(b);
+  ['a','b'].forEach(id=>{const o=document.createElement('option');o.value=i;o.textContent=s[1]+' '+s[0];$(id).appendChild(o)});
+});
+function show(i,scroll){
+  const s=S[i];store.set('astral_sign',i);
+  [...box.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
+  const r=$('reading');r.style.display='block';
+  r.innerHTML='<h3>'+s[1]+' '+s[0]+'</h3><div class="dates">'+s[2]+' · '+s[3]+'</div><div class="stars5">'+'★'.repeat(s[7])+'☆'.repeat(5-s[7])+' <span style="color:var(--mut);font-size:13px;letter-spacing:0">energía de la semana</span></div><p>'+s[4]+'</p><div class="area"><b>Amor</b>'+s[5]+'</div><div class="area"><b>Trabajo y dinero</b>'+s[6]+'</div><div class="lucky"><span class="pill">Número: '+s[8]+'</span><span class="pill">Color: '+s[9]+'</span></div><div class="area"><b>Consejo</b>'+s[10]+'</div><div class="row"><button class="btn" type="button" onclick="document.getElementById(\'a\').value='+i+';document.getElementById(\'go\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">Ver mi compatibilidad</button></div>';
+  if(scroll)r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const saved=store.get('astral_sign');if(saved!==null&&S[+saved]){$('a').value=+saved;show(+saved,false)}
+
+// compatibilidad
+const el=i=>S[i][2];
+const base={"Fuego-Fuego":88,"Fuego-Aire":84,"Fuego-Tierra":58,"Fuego-Agua":52,"Tierra-Tierra":86,"Tierra-Agua":82,"Tierra-Aire":56,"Aire-Aire":85,"Aire-Agua":60,"Agua-Agua":87};
+function compat(i,j){
+  const v=base[[el(i),el(j)].sort().join('-')]||base[[el(j),el(i)].sort().join('-')]||60;
+  const adj=(((i+1)*7+(j+1)*7+i*j)%9)-4; // variación fija por pareja
+  return Math.max(40,Math.min(97,v+adj));
+}
+const kind={
+ "Fuego-Fuego":["Pasión sin freno","Dos fuegos se encienden rápido. Mucha chispa, humor y aventura; a veces también choques de orgullo."],
+ "Aire-Fuego":["Chispa que se aviva","El aire alimenta al fuego: se estimulan, se ríen y se empujan a hacer cosas."],
+ "Fuego-Tierra":["Ritmos distintos","Uno quiere correr y el otro construir. Funciona si cada uno respeta el tempo del otro."],
+ "Agua-Fuego":["Vapor y mareas","Intensos los dos, de distinta manera. Necesitan hablar claro para no herirse sin querer."],
+ "Tierra-Tierra":["Cimientos firmes","Estabilidad, lealtad y planes a largo plazo. Cuidado con caer en la rutina."],
+ "Agua-Tierra":["Terreno fértil","La tierra da forma a lo que el agua siente. Una pareja que cuida y se deja cuidar."],
+ "Aire-Tierra":["Opuestos que aprenden","Uno piensa en el aire y el otro tiene los pies en el suelo. Se complementan si hay paciencia."],
+ "Aire-Aire":["Mente con mente","Conversaciones infinitas y libertad. El reto es bajar al terreno de las emociones."],
+ "Agua-Aire":["Cabeza y corazón","Uno siente, el otro razona. Si se escuchan, se enseñan mucho."],
+ "Agua-Agua":["Conexión profunda","Se entienden sin hablar. Cuidado con ahogarse en las emociones del otro."]
+};
+const love={Fuego:"Se enamoran rápido y con ganas, y necesitan admiración.",Tierra:"Aman con hechos: constancia, detalles y presencia.",Aire:"Se enamoran de la mente. Les hace falta conversación y espacio.",Agua:"Aman con entrega total y necesitan sentirse seguros."};
+const tips=["Hablad de lo que esperáis antes de que se convierta en reproche.","Un plan fijo a la semana, solo de los dos, cambia mucho.","No intentes cambiar al otro: busca qué te enseña.","Pregunta «¿cómo estás?» y espera la respuesta entera."];
+let last='';
+$('go').onclick=()=>{
+  const i=+$('a').value,j=+$('b').value,v=compat(i,j);
+  const ks=[el(i),el(j)].sort();const key=ks.join('-');
+  const info=kind[key]||kind[ks.reverse().join('-')];
+  $('result').style.display='block';
+  $('score').textContent=v+'%';$('bar').style.width='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('bar').style.width=v+'%'));
+  $('rtitle').textContent=S[i][1]+' '+S[i][0]+' + '+S[j][1]+' '+S[j][0]+': '+info[0];
+  $('rtxt').textContent=info[1];
+  $('rlove').textContent=S[i][0]+': '+love[el(i)]+' '+S[j][0]+': '+love[el(j)];
+  $('rfr').textContent=v>=75?'Una amistad que se nota desde el primer día.':v>=60?'Se llevan bien, con algunas diferencias que dan juego.':'Les cuesta más al principio, pero si lo intentan, ganan mucho.';
+  $('rtip').textContent=tips[(i+j)%tips.length];
+  last=S[i][0]+' + '+S[j][0]+': '+v+'% de compatibilidad en Astral';
+  $('copied').textContent='';
+  $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('share').onclick=async()=>{
+  try{await navigator.clipboard.writeText(last+' '+location.href);$('copied').textContent='Copiado'}catch(e){$('copied').textContent=last}
+};
+
+// estrellas
+(function(){
+  const c=$('stars'),x=c.getContext('2d');let w,h,st=[];
+  function init(){w=c.width=innerWidth;h=c.height=innerHeight;st=Array.from({length:Math.round(w*h/5200)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.2,p:Math.random()*6.28,s:Math.random()*.02+.005}))}
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function draw(){x.clearRect(0,0,w,h);for(const s of st){s.p+=s.s;x.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}if(!still)requestAnimationFrame(draw)}
+  addEventListener('resize',init);init();draw();
+})();
+</script>
+</body>
+</html>
