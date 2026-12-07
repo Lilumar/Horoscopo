@@ -94,10 +94,10 @@ footer a{color:var(--mut)}
   <h2>Los cuatro elementos</h2>
   <p class="sub">Cada signo pertenece a un elemento. Así se comportan.</p>
   <div class="els">
-    <div class="card"><span class="g">🔥</span><b>Fuego</b><small>Impulso, entusiasmo y ganas de liderar. Se encienden rápido y se apagan si nadie los escucha.</small><div class="sg">Aries · Leo · Sagitario</div></div>
-    <div class="card"><span class="g">🌿</span><b>Tierra</b><small>Constancia, práctica y cuerpo. Construyen despacio y lo que hacen dura.</small><div class="sg">Tauro · Virgo · Capricornio</div></div>
-    <div class="card"><span class="g">🌬️</span><b>Aire</b><small>Ideas, palabras y vínculos. Necesitan hablar, aprender y moverse libres.</small><div class="sg">Géminis · Libra · Acuario</div></div>
-    <div class="card"><span class="g">🌊</span><b>Agua</b><small>Emoción, intuición y entrega. Sienten antes de pensar y cuidan a fondo.</small><div class="sg">Cáncer · Escorpio · Piscis</div></div>
+    <div class="card"><span class="g" style="color:#ff9a4d">●</span><b>Fuego</b><small>Impulso, entusiasmo y ganas de liderar. Se encienden rápido y se apagan si nadie los escucha.</small><div class="sg">Aries · Leo · Sagitario</div></div>
+    <div class="card"><span class="g" style="color:#7fd68a">●</span><b>Tierra</b><small>Constancia, práctica y cuerpo. Construyen despacio y lo que hacen dura.</small><div class="sg">Tauro · Virgo · Capricornio</div></div>
+    <div class="card"><span class="g" style="color:#8fd3ff">●</span><b>Aire</b><small>Ideas, palabras y vínculos. Necesitan hablar, aprender y moverse libres.</small><div class="sg">Géminis · Libra · Acuario</div></div>
+    <div class="card"><span class="g" style="color:#6f9bff">●</span><b>Agua</b><small>Emoción, intuición y entrega. Sienten antes de pensar y cuidan a fondo.</small><div class="sg">Cáncer · Escorpio · Piscis</div></div>
   </div>
 </section>
 
@@ -319,18 +319,18 @@ $('share').onclick=async()=>{
 
 // carta del día
 const T=[
-["0","🃏","El Loco","Un comienzo sin garantías pero lleno de posibilidades.","Da un paso que llevas tiempo mirando."],
-["I","✨","El Mago","Tienes en la mano los recursos que necesitas.","Usa lo que ya tienes antes de buscar más."],
-["II","🌙","La Sacerdotisa","La respuesta está en tu intuición, no en el ruido.","Haz silencio cinco minutos antes de decidir."],
-["III","🌹","La Emperatriz","Cuidar y crear van de la mano. Lo que riegas, crece.","Haz algo bonito para ti o para alguien."],
-["IV","🏛️","El Emperador","Orden y límites claros te dan fuerza.","Pon un límite sencillo a algo que te agota."],
-["VI","💞","Los Enamorados","Una decisión del corazón pide coherencia.","Elige lo que te hace sentir en paz, no lo cómodo."],
-["VII","🚀","El Carro","Avance con voluntad. Mantén el rumbo.","Termina una tarea en vez de abrir otra."],
-["IX","🕯️","El Ermitaño","Estar a solas te aclara lo que de verdad quieres.","Regálate una hora sin pantallas."],
-["X","🎡","La Rueda","Todo gira. Lo que hoy pesa, mañana cambia.","Mira una situación con ojos de dentro de un año."],
-["XIV","🌊","La Templanza","Equilibrio. Ni todo ni nada, lo justo.","Busca el punto medio en una discusión."],
-["XVII","⭐","La Estrella","Esperanza tranquila. Vas por buen camino.","Agradece algo concreto que ya tienes."],
-["XIX","☀️","El Sol","Claridad, alegría y energía. Disfruta sin culpa.","Sal a la calle un rato con luz natural."]
+["0","☆","El Loco","Un comienzo sin garantías pero lleno de posibilidades.","Da un paso que llevas tiempo mirando."],
+["I","✧","El Mago","Tienes en la mano los recursos que necesitas.","Usa lo que ya tienes antes de buscar más."],
+["II","☽","La Sacerdotisa","La respuesta está en tu intuición, no en el ruido.","Haz silencio cinco minutos antes de decidir."],
+["III","❀","La Emperatriz","Cuidar y crear van de la mano. Lo que riegas, crece.","Haz algo bonito para ti o para alguien."],
+["IV","♔","El Emperador","Orden y límites claros te dan fuerza.","Pon un límite sencillo a algo que te agota."],
+["VI","♥","Los Enamorados","Una decisión del corazón pide coherencia.","Elige lo que te hace sentir en paz, no lo cómodo."],
+["VII","➤","El Carro","Avance con voluntad. Mantén el rumbo.","Termina una tarea en vez de abrir otra."],
+["IX","✶","El Ermitaño","Estar a solas te aclara lo que de verdad quieres.","Regálate una hora sin pantallas."],
+["X","☸","La Rueda","Todo gira. Lo que hoy pesa, mañana cambia.","Mira una situación con ojos de dentro de un año."],
+["XIV","≈","La Templanza","Equilibrio. Ni todo ni nada, lo justo.","Busca el punto medio en una discusión."],
+["XVII","★","La Estrella","Esperanza tranquila. Vas por buen camino.","Agradece algo concreto que ya tienes."],
+["XIX","☀","El Sol","Claridad, alegría y energía. Disfruta sin culpa.","Sal a la calle un rato con luz natural."]
 ];
 (function(){
   const k=Math.floor(Date.now()/864e5),saved=store.get('astral_card_day'),b=$('tcard');
