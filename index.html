@@ -48,6 +48,13 @@ select{width:100%;padding:12px;border-radius:12px;background:#0f1330;color:var(-
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .btn{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--tx);font:inherit;cursor:pointer}
 .ad{display:none}.ads-on .ad{display:block;min-height:100px;border:1px dashed var(--line);border-radius:12px;margin:24px 0;text-align:center;color:var(--mut);font-size:12px;padding:10px}
+.els{display:grid;grid-template-columns:1fr 1fr;gap:10px}.els .card{padding:14px}.els .g{font-size:26px;display:block}.els b{color:var(--gold)}.els small{display:block;color:var(--mut);font-size:13px;margin-top:4px}.els .sg{color:var(--vio);font-size:12px;margin-top:6px}
+.tarot{text-align:center}.tcard{perspective:900px;width:170px;height:260px;margin:6px auto 12px;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit}
+.tin{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}.tcard.flip .tin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.back{background:repeating-linear-gradient(45deg,#1a1450,#1a1450 8px,#241a66 8px,#241a66 16px);font-size:46px;color:var(--gold)}
+.front{transform:rotateY(180deg);background:linear-gradient(160deg,#2a1b5e,#10285a)}.front .n{color:var(--mut);font-size:12px;letter-spacing:.2em}.front .s{font-size:64px;color:var(--gold);line-height:1.2}.front .t{font:600 20px Georgia,serif}
+#tmsg{display:none;text-align:left}#tmsg b{color:var(--pink)}
 footer{padding:20px 18px 50px;color:var(--mut);font-size:12px;text-align:center}
 footer a{color:var(--mut)}
 @media(min-width:620px){.signs{grid-template-columns:repeat(4,1fr)}.compat{grid-template-columns:1fr 1fr}.compat .full{grid-column:1/-1}}
@@ -59,7 +66,7 @@ footer a{color:var(--mut)}
 <header><span class="logo">✦ ASTRAL</span><span class="streak" id="streak">✦ Primera visita</span></header>
 <main>
 <div class="hero">
-  <div class="kick">Semana del 30 nov al 6 dic · 2026</div>
+  <div class="kick">Semana del 7 al 13 dic · 2026</div>
   <h1>Lo que dicen los astros esta semana</h1>
   <p>Tu horóscopo semanal, la energía de cada día y la compatibilidad con quien tú quieras. Se renueva cada lunes.</p>
   <a class="cta" href="#signos">Leer mi horóscopo</a>
@@ -80,6 +87,27 @@ footer a{color:var(--mut)}
     <div class="card"><span class="big">☉</span><b>Sol en Sagitario</b><small>Hasta el 21 de diciembre. Ganas de moverse, de decir lo que se piensa, de empezar cosas.</small></div>
     <div class="card"><span class="big" id="moonicon">☾</span><b id="moonname">Luna menguante</b><small id="moontxt">Buena semana para soltar lo que pesa.</small></div>
     <div class="card countdown"><b id="cd"></b><small>Cada luna nueva es un buen momento para fijar una intención. Vuelve el lunes para el cielo de la semana siguiente.</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Los cuatro elementos</h2>
+  <p class="sub">Cada signo pertenece a un elemento. Así se comportan.</p>
+  <div class="els">
+    <div class="card"><span class="g">🔥</span><b>Fuego</b><small>Impulso, entusiasmo y ganas de liderar. Se encienden rápido y se apagan si nadie los escucha.</small><div class="sg">Aries · Leo · Sagitario</div></div>
+    <div class="card"><span class="g">🌿</span><b>Tierra</b><small>Constancia, práctica y cuerpo. Construyen despacio y lo que hacen dura.</small><div class="sg">Tauro · Virgo · Capricornio</div></div>
+    <div class="card"><span class="g">🌬️</span><b>Aire</b><small>Ideas, palabras y vínculos. Necesitan hablar, aprender y moverse libres.</small><div class="sg">Géminis · Libra · Acuario</div></div>
+    <div class="card"><span class="g">🌊</span><b>Agua</b><small>Emoción, intuición y entrega. Sienten antes de pensar y cuidan a fondo.</small><div class="sg">Cáncer · Escorpio · Piscis</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Tu carta del día</h2>
+  <p class="sub">Piensa en una pregunta, toca la carta y descubre su mensaje. Una carta por día.</p>
+  <div class="card tarot">
+    <button class="tcard" id="tcard" type="button" aria-label="Girar la carta"><div class="tin"><div class="face back">✦</div><div class="face front"><span class="n" id="tn"></span><span class="s" id="ts"></span><span class="t" id="tt"></span></div></div></button>
+    <div id="tmsg"><div><b>Mensaje:</b> <span id="tm"></span></div><div style="margin-top:8px"><b>Para hoy:</b> <span id="tg"></span></div></div>
+    <div class="row" style="justify-content:center"><span id="thint" style="color:var(--mut);font-size:13px">Toca la carta para girarla.</span></div>
   </div>
 </section>
 
@@ -124,65 +152,65 @@ if(ADS_ENABLED)document.body.classList.add('ads-on');
 
 const S=[
 ["Aries","♈","Fuego","21 mar - 19 abr",
- "Con el Sol en Sagitario, otro signo de fuego, te sobra energía. Úsala pronto: el martes y el miércoles te salen bien las conversaciones difíciles.",
- "Alguien te mira más de lo que crees. Si tienes pareja, propón un plan distinto; si no, di que sí a una invitación inesperada.",
- "Una propuesta que lleva días parada se desbloquea. No firmes nada con prisas el viernes.",
- 4,"7","Rojo","Respira antes de contestar un mensaje que te irrita."],
+ "La luna nueva del miércoles abre una puerta en tu zona de viajes y estudios. Con el Sol en Sagitario, otro fuego, tienes ganas de moverte: elige un destino o un curso y apúntalo.",
+ "Menos prisa, más escucha. Quien te gusta responde mejor a una pregunta que a una declaración.",
+ "Una conversación pendiente con un jefe o cliente sale bien si llegas con datos. El jueves es buen día para cerrar acuerdos.",
+ 4,"9","Naranja","Antes de decir que sí, cuenta hasta cinco."],
 ["Tauro","♉","Tierra","20 abr - 20 may",
- "Semana de poner orden. El cuerpo te pide rutina y descanso, y te lo vas a dar.",
- "Te apetece cariño sencillo: cena en casa, manta y conversación. Una charla pendiente se arregla con honestidad tranquila.",
- "Revisa gastos pequeños. Descubrirás una suscripción o un pago que ya no te sirve.",
- 3,"6","Verde","Date un capricho barato, pero que sea de verdad tuyo."],
+ "Semana de estrenar rutinas. La luna nueva te invita a cuidar el cuerpo: sueño, comida y un poco de movimiento diario.",
+ "Un gesto sencillo, como cocinar para alguien, vale más que cualquier plan grande.",
+ "Una compra que estabas valorando conviene esperar al fin de semana. Compara antes de pagar.",
+ 3,"4","Verde oliva","Elige un hábito pequeño y hazlo siete días seguidos."],
 ["Géminis","♊","Aire","21 may - 20 jun",
- "Mucha conversación y mil ideas. El reto es elegir una y terminarla.",
- "Un mensaje de alguien del pasado puede removerte. Tú decides si contestas, no hay prisa.",
- "El jueves llega información útil por un contacto casual. Apunta todo.",
- 4,"5","Amarillo","Haz una lista de tres cosas y no abras la cuarta."],
+ "La luna nueva cae en tu zona de pareja y socios. Es buen momento para aclarar qué esperas de los demás, y qué esperan de ti.",
+ "Una charla larga y sincera, mejor en persona que por mensaje, acerca posturas.",
+ "Te llega una propuesta de colaboración. Léela con calma antes de contestar.",
+ 4,"7","Celeste","Escucha hasta el final antes de responder."],
 ["Cáncer","♋","Agua","21 jun - 22 jul",
- "Estás sensible y con la intuición afinada. Confía en esa primera impresión.",
- "Tu círculo cercano te necesita, pero tú también. Pide ayuda sin disculparte.",
- "Buen momento para hablar de dinero o de horarios con quien comparte contigo el trabajo.",
- 3,"2","Plateado","Un paseo al atardecer te pone el ánimo en su sitio."],
+ "Con la luna nueva, tu rutina diaria pide un ajuste. Ordena agenda y tareas para que el hogar y el trabajo no se pisen.",
+ "Estás cariñoso y tu entorno lo nota. Alguien cercano se abre contigo.",
+ "Semana de poner al día papeles, facturas o correos. Lo que resuelvas ahora te quita peso en enero.",
+ 3,"2","Blanco perla","Prepara hoy lo de mañana y duerme tranquilo."],
 ["Leo","♌","Fuego","23 jul - 22 ago",
- "El Sol en Sagitario te favorece: te ven, te escuchan, te siguen. Aprovecha el fin de semana.",
- "El encanto está en su punto. Cuidado con ganar la discusión y perder el momento.",
- "Una idea tuya llama la atención de alguien con poder de decisión. Preséntala corta y clara.",
- 5,"1","Dorado","Reconoce el mérito de otra persona en voz alta, te devolverá el doble."],
+ "La luna nueva despierta tu lado creativo. Un proyecto personal, por pequeño que sea, merece empezar esta semana.",
+ "Juegas, bromeas y conquistas. Cuidado con prometer más de lo que puedes cumplir.",
+ "Alguien valora tu trabajo en público. Acepta el elogio sin quitarle importancia.",
+ 5,"5","Dorado","Dedica una hora a algo que hagas solo porque te gusta."],
 ["Virgo","♍","Tierra","23 ago - 22 sep",
- "Tu cabeza va rápida y los detalles te importan más que nunca. Cuidado con la autoexigencia.",
- "Menos análisis, más presencia. Quien está a tu lado agradece que dejes el móvil un rato.",
- "Terminas tareas atrasadas y eso te libera. El miércoles es tu mejor día para decidir.",
- 3,"9","Azul marino","Hoy vale con hacerlo bien, no perfecto."],
+ "La luna nueva ilumina tu casa y tu familia. Buen momento para reorganizar un espacio o hablar de algo pendiente en casa.",
+ "Menos crítica, más ternura. Un detalle inesperado cambia el ambiente.",
+ "Puedes ahorrar si revisas una factura fija. Tu ojo para los detalles es tu mejor aliado.",
+ 3,"6","Verde menta","Tira o dona tres cosas que ya no uses."],
 ["Libra","♎","Aire","23 sep - 22 oct",
- "Semana social. Te conviene rodearte de gente que te sume y recortar planes que solo cumples por compromiso.",
- "Una conversación sincera aclara una duda que arrastras. La balanza se inclina a tu favor.",
- "Negociar te sale natural. Pide lo que de verdad quieres, no lo que crees que te van a dar.",
- 4,"6","Rosa","Di que no a un plan sin dar una explicación larga."],
+ "Semana de mensajes, llamadas y gestiones cortas. La luna nueva te ayuda a decir lo que piensas con tacto.",
+ "Una conversación ligera se vuelve interesante. No des por hecho lo que el otro siente: pregúntalo.",
+ "Buen día para negociar un plazo o una tarifa. El miércoles y el jueves vas con ventaja.",
+ 4,"8","Lavanda","Escribe ese mensaje que llevas días pensando."],
 ["Escorpio","♏","Agua","23 oct - 21 nov",
- "Con la Luna menguante, es semana de cerrar capítulos. Sueltas algo que ya no te sirve y se nota enseguida.",
- "La intensidad sube. Si sientes celos, habla en vez de investigar.",
- "Un asunto que estaba oculto sale a la luz y juega a tu favor.",
- 3,"8","Granate","Escribe lo que quieres dejar atrás y rompe el papel."],
+ "La luna nueva marca tu zona de dinero y valores. Pregúntate qué te da seguridad de verdad y qué solo te da ruido.",
+ "Intensidad bien llevada. Hablar de lo que sientes te acerca más que guardártelo.",
+ "Es buen momento para fijar un objetivo de ahorro para el año que viene. Pon una cifra y una fecha.",
+ 3,"1","Burdeos","Anota tres gastos que te dan alegría y tres que no."],
 ["Sagitario","♐","Fuego","22 nov - 21 dic",
- "Es tu temporada: el Sol está en tu signo y te da empuje, humor y ganas de abrir caminos. La luna nueva del 9 de diciembre es tu momento de fijar un objetivo.",
- "Atraes sin esfuerzo. Quien te importa necesita saber lo que sientes, así que dilo claro.",
- "Planes, viajes o estudios nuevos. Elige uno y da el primer paso esta semana.",
- 5,"3","Púrpura","Escribe tu objetivo del año y ponlo donde lo veas cada día."],
+ "Luna nueva en tu signo: es tu comienzo de ciclo personal. Escribe un deseo concreto para el próximo año y ponle fecha.",
+ "Estás magnético. Mejor un plan claro que una promesa grande.",
+ "Una oportunidad aparece si te muestras tal cual eres. No esperes a estar listo del todo.",
+ 5,"3","Púrpura","Cuéntale a alguien tu objetivo en voz alta."],
 ["Capricornio","♑","Tierra","22 dic - 19 ene",
- "Constancia. No hace falta correr: tu avance lento se nota y te lo van a reconocer.",
- "Cuesta pedir cariño, pero esta semana te sale. Una muestra pequeña vale más que un gran gesto.",
- "Buen momento para planificar el cierre del año: presupuestos, metas y plazos realistas.",
- 3,"4","Gris","Descansa el domingo sin culpa."],
+ "La luna nueva en tu zona de descanso pide una pausa antes de tu temporada. Cierra temas y duerme más.",
+ "Tu lado más suave se deja ver. Quien te quiere necesita oírte decir que lo aprecias.",
+ "No abras frentes nuevos hasta después del 21. Termina lo que tienes entre manos.",
+ 3,"10","Gris perla","Apaga el trabajo una hora antes de dormir."],
 ["Acuario","♒","Aire","20 ene - 18 feb",
- "Tu cabeza va por delante del resto. Explícate con paciencia y encontrarás aliados.",
- "Te atrae quien te sorprende. Mantén tu libertad, pero no desaparezcas sin avisar.",
- "Un proyecto en grupo despega si repartes bien el papel de cada uno.",
- 4,"11","Turquesa","Cuéntale a alguien una idea loca. Quizá no lo es tanto."],
+ "La luna nueva activa tus amistades y proyectos de grupo. Escribe a quien hace tiempo que no ves y propón un plan.",
+ "Un amigo puede despertar algo más. Deja que las cosas se muestren sin forzar.",
+ "Una red de contactos te acerca una oportunidad. Presenta a dos personas que deberían conocerse.",
+ 4,"11","Turquesa","Di que sí a un plan en grupo aunque te dé pereza."],
 ["Piscis","♓","Agua","19 feb - 20 mar",
- "Creatividad alta y emociones a flor de piel. Cuida tus límites y duerme bien.",
- "Escuchas mejor que nadie, pero esta semana te toca pedir que te escuchen a ti.",
- "Tu intuición señala el camino. Si algo no te cuadra en una oferta, no insistas.",
- 3,"12","Lila","Música, agua caliente y pantalla apagada una hora antes de dormir."]
+ "La luna nueva cae en tu zona profesional. Tu intuición sobre un cambio de rumbo merece una oportunidad, aunque sea en pequeño.",
+ "Estás sensible y receptivo. Una conversación tranquila ayuda a poner límites con cariño.",
+ "Alguien con experiencia te da un consejo útil. Escucha, toma notas y decide tú.",
+ 3,"12","Azul mar","Da un paso pequeño hacia lo que de verdad quieres."]
 ];
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -223,9 +251,9 @@ const E=[
   const ph=age/P,names=[[.03,'Luna nueva','🌑','Momento de fijar una intención nueva.'],[.22,'Luna creciente','🌒','Va creciendo lo que empiezas ahora.'],[.28,'Cuarto creciente','🌓','Toca pasar a la acción.'],[.47,'Gibosa creciente','🌔','Ajusta detalles, ya casi está.'],[.53,'Luna llena','🌕','Emociones altas y cosas que salen a la luz.'],[.72,'Gibosa menguante','🌖','Da las gracias por lo que ha llegado.'],[.78,'Cuarto menguante','🌗','Buena semana para soltar lo que pesa.'],[.97,'Luna menguante','🌘','Descansa y cierra pendientes.'],[1.01,'Luna nueva','🌑','Momento de fijar una intención nueva.']];
   const m=names.find(x=>ph<x[0]);
   $('moonicon').textContent=m[2];$('moonname').textContent=m[1];$('moontxt').textContent=m[3];
-  const nm=new Date(Date.UTC(2026,11,9));
-  const days=Math.ceil((nm-Date.now())/864e5);
-  $('cd').textContent=days>0?'Luna nueva en '+days+' día'+(days>1?'s':'')+' · 9 de diciembre':'Luna nueva · 9 de diciembre';
+  const next=Date.now()+((P-age)%P||P)*864e5,nm=new Date(next);
+  const days=Math.round((next-Date.now())/864e5),fecha=nm.toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'Europe/Madrid'});
+  $('cd').textContent=days<=0?'Luna nueva · hoy':'Luna nueva en '+days+' día'+(days>1?'s':'')+' · '+fecha;
 })();
 
 // signos
@@ -287,6 +315,35 @@ $('go').onclick=()=>{
 $('share').onclick=async()=>{
   try{await navigator.clipboard.writeText(last+' '+location.href);$('copied').textContent='Copiado'}catch(e){$('copied').textContent=last}
 };
+
+
+// carta del día
+const T=[
+["0","🃏","El Loco","Un comienzo sin garantías pero lleno de posibilidades.","Da un paso que llevas tiempo mirando."],
+["I","✨","El Mago","Tienes en la mano los recursos que necesitas.","Usa lo que ya tienes antes de buscar más."],
+["II","🌙","La Sacerdotisa","La respuesta está en tu intuición, no en el ruido.","Haz silencio cinco minutos antes de decidir."],
+["III","🌹","La Emperatriz","Cuidar y crear van de la mano. Lo que riegas, crece.","Haz algo bonito para ti o para alguien."],
+["IV","🏛️","El Emperador","Orden y límites claros te dan fuerza.","Pon un límite sencillo a algo que te agota."],
+["VI","💞","Los Enamorados","Una decisión del corazón pide coherencia.","Elige lo que te hace sentir en paz, no lo cómodo."],
+["VII","🚀","El Carro","Avance con voluntad. Mantén el rumbo.","Termina una tarea en vez de abrir otra."],
+["IX","🕯️","El Ermitaño","Estar a solas te aclara lo que de verdad quieres.","Regálate una hora sin pantallas."],
+["X","🎡","La Rueda","Todo gira. Lo que hoy pesa, mañana cambia.","Mira una situación con ojos de dentro de un año."],
+["XIV","🌊","La Templanza","Equilibrio. Ni todo ni nada, lo justo.","Busca el punto medio en una discusión."],
+["XVII","⭐","La Estrella","Esperanza tranquila. Vas por buen camino.","Agradece algo concreto que ya tienes."],
+["XIX","☀️","El Sol","Claridad, alegría y energía. Disfruta sin culpa.","Sal a la calle un rato con luz natural."]
+];
+(function(){
+  const k=Math.floor(Date.now()/864e5),saved=store.get('astral_card_day'),b=$('tcard');
+  function reveal(i,anim){
+    const c=T[i];$('tn').textContent=c[0];$('ts').textContent=c[1];$('tt').textContent=c[2];$('tm').textContent=c[3];$('tg').textContent=c[4];
+    b.classList.add('flip');$('tmsg').style.display='block';$('thint').textContent='Vuelve mañana para tu próxima carta.';
+  }
+  if(saved&&saved.split(':')[0]==k)reveal(+saved.split(':')[1]);
+  b.onclick=()=>{
+    if(b.classList.contains('flip'))return;
+    const i=Math.floor(Math.random()*T.length);store.set('astral_card_day',k+':'+i);reveal(i);
+  };
+})();
 
 // estrellas
 (function(){
