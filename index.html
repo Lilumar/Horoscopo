@@ -19,6 +19,15 @@ header{padding-top:22px;display:flex;justify-content:space-between;align-items:c
 h1{font:600 clamp(32px,9vw,52px)/1.08 Georgia,serif;margin:10px 0 12px;background:linear-gradient(90deg,#fff,var(--gold) 60%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mut);margin:0 auto;max-width:520px}
 .cta{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:99px;background:linear-gradient(90deg,#7c5cf0,#c06cd8);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px}
+.sound{margin-top:12px;display:grid;justify-items:center;gap:4px}
+.sound .btn{min-height:44px;background:var(--card);font-size:14px}
+.sound .btn[aria-pressed=true]{border-color:var(--vio);color:var(--gold)}
+.sound small{min-height:1.55em;color:var(--mut);font-size:12px}
+.sound .btn:focus-visible,.houses summary:focus-visible{outline:2px solid var(--vio);outline-offset:3px}
+.houses summary{cursor:pointer;color:var(--gold);font-weight:600}
+.houses summary::marker{color:var(--vio)}
+.houses ol{display:grid;gap:8px;margin:14px 0 0;padding-left:24px;color:var(--mut);font-size:14px}
+.houses li::marker{color:var(--vio);font-weight:600}.houses li b{color:var(--tx)}
 section{margin:30px 0}
 h2{font:600 24px Georgia,serif;margin:0 0 4px;color:var(--gold)}
 .sub{color:var(--mut);margin:0 0 14px;font-size:14px}
@@ -66,10 +75,14 @@ footer a{color:var(--mut)}
 <header><span class="logo">✦ ASTRAL</span><span class="streak" id="streak">✦ Primera visita</span></header>
 <main>
 <div class="hero">
-  <div class="kick">Semana del 7 al 13 dic · 2026</div>
+  <div class="kick">Semana del 14 al 20 dic · 2026</div>
   <h1>Lo que dicen los astros esta semana</h1>
   <p>Tu horóscopo semanal, la energía de cada día y la compatibilidad con quien tú quieras. Se renueva cada lunes.</p>
   <a class="cta" href="#signos">Leer mi horóscopo</a>
+  <div class="sound">
+    <button class="btn" id="sound" type="button" aria-pressed="false" aria-describedby="sound-note" hidden><span aria-hidden="true">♪</span> <span id="sound-label">Activar sonido ambiente</span></button>
+    <small id="sound-note" role="status"></small>
+  </div>
 </div>
 
 <div class="ad" data-slot="top">Espacio publicitario</div>
@@ -99,6 +112,28 @@ footer a{color:var(--mut)}
     <div class="card"><span class="g" style="color:#8fd3ff">●</span><b>Aire</b><small>Ideas, palabras y vínculos. Necesitan hablar, aprender y moverse libres.</small><div class="sg">Géminis · Libra · Acuario</div></div>
     <div class="card"><span class="g" style="color:#6f9bff">●</span><b>Agua</b><small>Emoción, intuición y entrega. Sienten antes de pensar y cuidan a fondo.</small><div class="sg">Cáncer · Escorpio · Piscis</div></div>
   </div>
+</section>
+
+<section>
+  <h2>Las 12 casas astrológicas</h2>
+  <p class="sub">En una carta natal, las casas señalan en qué área de la vida se interpreta un planeta. Para situarlas hacen falta la hora y el lugar de nacimiento.</p>
+  <details class="card houses">
+    <summary>Ver qué representa cada casa</summary>
+    <ol>
+      <li><b>Identidad:</b> cómo te presentas y das el primer paso.</li>
+      <li><b>Recursos:</b> dinero, pertenencias y lo que valoras.</li>
+      <li><b>Comunicación:</b> lo que aprendes y compartes en tu día a día.</li>
+      <li><b>Hogar:</b> raíces, familia y lo que te hace sentir en casa.</li>
+      <li><b>Creatividad:</b> juego, placer y lo que haces por gusto.</li>
+      <li><b>Rutinas:</b> hábitos, cuidados y tareas cotidianas.</li>
+      <li><b>Relaciones:</b> pareja, sociedades y acuerdos de tú a tú.</li>
+      <li><b>Intimidad:</b> confianza, recursos compartidos y cambios de fondo.</li>
+      <li><b>Exploración:</b> viajes, estudios y maneras de ver el mundo.</li>
+      <li><b>Vocación:</b> carrera, metas y tu papel público.</li>
+      <li><b>Comunidad:</b> amistades, grupos y proyectos en común.</li>
+      <li><b>Vida interior:</b> retiro, descanso y lo que cuesta poner en palabras.</li>
+    </ol>
+  </details>
 </section>
 
 <section>
@@ -151,69 +186,85 @@ const ADS_ENABLED=false; // cambiar a true cuando haya cuenta de anuncios y bann
 if(ADS_ENABLED)document.body.classList.add('ads-on');
 
 const S=[
-["Aries","♈","Fuego","21 mar - 19 abr",
- "La luna nueva del miércoles abre una puerta en tu zona de viajes y estudios. Con el Sol en Sagitario, otro fuego, tienes ganas de moverte: elige un destino o un curso y apúntalo.",
- "Menos prisa, más escucha. Quien te gusta responde mejor a una pregunta que a una declaración.",
- "Una conversación pendiente con un jefe o cliente sale bien si llegas con datos. El jueves es buen día para cerrar acuerdos.",
- 4,"9","Naranja","Antes de decir que sí, cuenta hasta cinco."],
-["Tauro","♉","Tierra","20 abr - 20 may",
- "Semana de estrenar rutinas. La luna nueva te invita a cuidar el cuerpo: sueño, comida y un poco de movimiento diario.",
- "Un gesto sencillo, como cocinar para alguien, vale más que cualquier plan grande.",
- "Una compra que estabas valorando conviene esperar al fin de semana. Compara antes de pagar.",
- 3,"4","Verde oliva","Elige un hábito pequeño y hazlo siete días seguidos."],
-["Géminis","♊","Aire","21 may - 20 jun",
- "La luna nueva cae en tu zona de pareja y socios. Es buen momento para aclarar qué esperas de los demás, y qué esperan de ti.",
- "Una charla larga y sincera, mejor en persona que por mensaje, acerca posturas.",
- "Te llega una propuesta de colaboración. Léela con calma antes de contestar.",
- 4,"7","Celeste","Escucha hasta el final antes de responder."],
-["Cáncer","♋","Agua","21 jun - 22 jul",
- "Con la luna nueva, tu rutina diaria pide un ajuste. Ordena agenda y tareas para que el hogar y el trabajo no se pisen.",
- "Estás cariñoso y tu entorno lo nota. Alguien cercano se abre contigo.",
- "Semana de poner al día papeles, facturas o correos. Lo que resuelvas ahora te quita peso en enero.",
- 3,"2","Blanco perla","Prepara hoy lo de mañana y duerme tranquilo."],
-["Leo","♌","Fuego","23 jul - 22 ago",
- "La luna nueva despierta tu lado creativo. Un proyecto personal, por pequeño que sea, merece empezar esta semana.",
- "Juegas, bromeas y conquistas. Cuidado con prometer más de lo que puedes cumplir.",
- "Alguien valora tu trabajo en público. Acepta el elogio sin quitarle importancia.",
- 5,"5","Dorado","Dedica una hora a algo que hagas solo porque te gusta."],
-["Virgo","♍","Tierra","23 ago - 22 sep",
- "La luna nueva ilumina tu casa y tu familia. Buen momento para reorganizar un espacio o hablar de algo pendiente en casa.",
- "Menos crítica, más ternura. Un detalle inesperado cambia el ambiente.",
- "Puedes ahorrar si revisas una factura fija. Tu ojo para los detalles es tu mejor aliado.",
- 3,"6","Verde menta","Tira o dona tres cosas que ya no uses."],
-["Libra","♎","Aire","23 sep - 22 oct",
- "Semana de mensajes, llamadas y gestiones cortas. La luna nueva te ayuda a decir lo que piensas con tacto.",
- "Una conversación ligera se vuelve interesante. No des por hecho lo que el otro siente: pregúntalo.",
- "Buen día para negociar un plazo o una tarifa. El miércoles y el jueves vas con ventaja.",
- 4,"8","Lavanda","Escribe ese mensaje que llevas días pensando."],
-["Escorpio","♏","Agua","23 oct - 21 nov",
- "La luna nueva marca tu zona de dinero y valores. Pregúntate qué te da seguridad de verdad y qué solo te da ruido.",
- "Intensidad bien llevada. Hablar de lo que sientes te acerca más que guardártelo.",
- "Es buen momento para fijar un objetivo de ahorro para el año que viene. Pon una cifra y una fecha.",
- 3,"1","Burdeos","Anota tres gastos que te dan alegría y tres que no."],
-["Sagitario","♐","Fuego","22 nov - 21 dic",
- "Luna nueva en tu signo: es tu comienzo de ciclo personal. Escribe un deseo concreto para el próximo año y ponle fecha.",
- "Estás magnético. Mejor un plan claro que una promesa grande.",
- "Una oportunidad aparece si te muestras tal cual eres. No esperes a estar listo del todo.",
- 5,"3","Púrpura","Cuéntale a alguien tu objetivo en voz alta."],
-["Capricornio","♑","Tierra","22 dic - 19 ene",
- "La luna nueva en tu zona de descanso pide una pausa antes de tu temporada. Cierra temas y duerme más.",
- "Tu lado más suave se deja ver. Quien te quiere necesita oírte decir que lo aprecias.",
- "No abras frentes nuevos hasta después del 21. Termina lo que tienes entre manos.",
- 3,"10","Gris perla","Apaga el trabajo una hora antes de dormir."],
-["Acuario","♒","Aire","20 ene - 18 feb",
- "La luna nueva activa tus amistades y proyectos de grupo. Escribe a quien hace tiempo que no ves y propón un plan.",
- "Un amigo puede despertar algo más. Deja que las cosas se muestren sin forzar.",
- "Una red de contactos te acerca una oportunidad. Presenta a dos personas que deberían conocerse.",
- 4,"11","Turquesa","Di que sí a un plan en grupo aunque te dé pereza."],
-["Piscis","♓","Agua","19 feb - 20 mar",
- "La luna nueva cae en tu zona profesional. Tu intuición sobre un cambio de rumbo merece una oportunidad, aunque sea en pequeño.",
- "Estás sensible y receptivo. Una conversación tranquila ayuda a poner límites con cariño.",
- "Alguien con experiencia te da un consejo útil. Escucha, toma notas y decide tú.",
- 3,"12","Azul mar","Da un paso pequeño hacia lo que de verdad quieres."]
+["Aries", "♈", "Fuego", "21 mar - 19 abr", "Empiezas la semana con más ideas que huecos en la agenda. Elige una que puedas probar antes del domingo y deja las demás en una lista.", "Si quieres ver a alguien, propón un día en vez de esperar a que surja.", "Si te piden algo urgente, pregunta qué tarea puedes mover para hacerle sitio.", 4, "3", "Coral", "Haz la versión pequeña antes de pensar en la definitiva."],
+["Tauro", "♉", "Tierra", "20 abr - 20 may", "Un rato sin planes te sienta mejor que llenar todos los huecos. Si acabas organizando una reunión, elige algo que tú también puedas disfrutar.", "No hace falta adivinar qué quiere la otra persona. Pregunta y deja sitio para que te pregunte a ti.", "Antes de comprar para salir del paso, mira si puedes aprovechar algo que ya tienes.", 4, "6", "Musgo", "Reserva una tarde sin encargos."],
+["Géminis", "♊", "Aire", "21 may - 20 jun", "Tienes un par de conversaciones a medias. Retoma la que más te importa, pero no intentes resolver por mensajes algo que necesita tiempo.", "Una tarde de risas hace bien. Si hay un tema serio, elige otro rato para hablarlo.", "Cierra cada reunión con un paso concreto y su responsable. Te ahorrará una ronda de correos.", 4, "8", "Amarillo suave", "Si un mensaje sale largo, llama."],
+["Cáncer", "♋", "Agua", "21 jun - 22 jul", "Puedes cuidar de los tuyos sin hacerte cargo de todos los planes. Esta semana te viene bien pedir un relevo antes de que empiece el cansancio.", "Di qué te haría ilusión recibir, aunque solo sea compañía para hacer un recado.", "Agrupa las tareas pequeñas en un solo rato para que no te corten la mañana.", 3, "2", "Marfil", "Pide ayuda con una cosa concreta."],
+["Leo", "♌", "Fuego", "23 jul - 22 ago", "Te apetece hacer algo distinto, pero no todo tiene que acabar en un gran plan. Vuelve a un pasatiempo que dejaste a medias y hazlo por el gusto de hacerlo.", "Elige un plan que os dé tiempo para hablar, no el que quede mejor en la foto.", "Enseña un avance a alguien de confianza. Una pregunta a tiempo mejora más que una tarde entera de retoques.", 4, "5", "Ámbar", "Dale media hora al proyecto que más te divierte."],
+["Virgo", "♍", "Tierra", "23 ago - 22 sep", "Te vendrá bien distinguir lo que de verdad falta de lo que solo podría quedar más bonito. Lo que ya está listo merece salir de la lista.", "Si alguien te ayuda a su manera, mira primero el gesto y deja las correcciones para otro momento.", "Anota los gastos pequeños de la semana. Verlos juntos te dará una idea más clara.", 3, "7", "Salvia", "Da por terminada una tarea sin repasarla otra vez."],
+["Libra", "♎", "Aire", "23 sep - 22 oct", "Entre tantas propuestas, puedes acabar apuntándote a la que menos te apetece. Di qué prefieres antes de que se cierre el plan.", "Hablar claro no estropea el ambiente. A veces es la forma más amable de evitar un malentendido.", "No aceptes un plazo en el momento. Mira la agenda y responde con una fecha realista.", 4, "4", "Rosa viejo", "Di lo que te apetece antes de preguntar a los demás."],
+["Escorpio", "♏", "Agua", "23 oct - 21 nov", "Hay algo que te ronda y ocupa más tiempo del que merece. Pon por escrito qué sabes, qué imaginas y qué necesitas preguntar.", "Si necesitas espacio, dilo con cariño. Dejar al otro adivinando suele complicar las cosas.", "Pon límites por escrito cuando repartas gastos o tareas. Así nadie tiene que tirar de memoria.", 3, "9", "Ciruela", "Cambia una suposición por una pregunta."],
+["Sagitario", "♐", "Fuego", "22 nov - 21 dic", "Se acerca el final de tu temporada y te entran ganas de decir que sí a todo. Elige lo que te deje con ganas de repetir, no lo que te llene el calendario.", "Una salida improvisada puede sentarte bien. Deja claro qué parte del plan está cerrada y cuál no.", "Si te sobra una hora, pásala acabando algo pendiente antes de abrir un proyecto nuevo.", 5, "1", "Cobre", "Deja un hueco libre en el fin de semana."],
+["Capricornio", "♑", "Tierra", "22 dic - 19 ene", "La semana pide quitar cosas de la lista, no hacerla más larga. Si hay algo que seguirá en enero, basta con apuntar por dónde vas a retomarlo.", "Un mensaje sencillo de agradecimiento puede decir más que un discurso preparado.", "Antes de cerrar un encargo, confirma quién hará el siguiente paso y cuándo.", 4, "10", "Gris pizarra", "Apunta el siguiente paso y permite que espere."],
+["Acuario", "♒", "Aire", "20 ene - 18 feb", "Una charla con gente distinta puede sacarte del bucle. En vez de defender tu primera idea, prueba la versión que nace al escuchar a los demás.", "Compartir una afición es una buena excusa para pasar tiempo juntos sin forzar la conversación.", "Acota esa idea que lleva semanas creciendo. ¿Qué parte puede probarse con lo que ya tienes?", 4, "11", "Azul petróleo", "Haz una prueba pequeña y enséñasela a alguien."],
+["Piscis", "♓", "Agua", "19 feb - 20 mar", "Cuando el día se llena de recados ajenos, es fácil perder de vista lo que te hace bien. Pon primero un rato para ti y organiza el resto alrededor.", "Si estás cansado, una visita corta puede gustarte más que una noche entera fuera. Dilo al hacer el plan.", "Pide que te repitan una instrucción si no está clara. Mejor una pregunta hoy que rehacerlo mañana.", 3, "12", "Azul niebla", "Déjate diez minutos entre un plan y el siguiente."]
 ];
 const $=id=>document.getElementById(id);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+// Sonido optativo: se recuerda la preferencia, nunca se reanuda sin un gesto.
+(function(){
+  const button=$('sound'),label=$('sound-label'),note=$('sound-note');
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  const key='astral_sound',savedHint='Tu preferencia está guardada. Toca para volver a escuchar.';
+  let active=null;
+  function render(playing,message=''){
+    button.setAttribute('aria-pressed',String(playing));
+    label.textContent=playing?'Desactivar sonido ambiente':'Activar sonido ambiente';
+    note.textContent=message;
+  }
+  function stop(rememberOff){
+    const current=active;
+    active=null;
+    if(rememberOff)store.set(key,'off');
+    if(current){
+      const {ctx,source,level}=current;
+      if(ctx.state==='running'){
+        const t=ctx.currentTime;
+        level.gain.cancelScheduledValues(t);
+        level.gain.setTargetAtTime(0,t,.02);
+        try{source.stop(t+.12)}catch(e){}
+        setTimeout(()=>ctx.close().catch(()=>{}),150);
+      }else{
+        try{source.stop()}catch(e){}
+        if(ctx.state!=='closed')ctx.close().catch(()=>{});
+      }
+    }
+    render(false,!rememberOff&&store.get(key)==='on'?savedHint:'');
+  }
+  button.hidden=false;
+  if(store.get(key)==='on')render(false,savedHint);
+  button.addEventListener('click',async()=>{
+    if(active){stop(true);return;}
+    let ctx,current;
+    try{
+      ctx=new Audio();
+      const level=ctx.createGain(),filter=ctx.createBiquadFilter(),source=ctx.createBufferSource();
+      current={ctx,source,level};active=current;
+      // Ruido suave filtrado. El bucle se genera aquí, sin descargar archivos.
+      const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),samples=buffer.getChannelData(0);
+      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+      source.buffer=buffer;source.loop=true;
+      filter.type='lowpass';filter.frequency.value=540;filter.Q.value=.55;
+      level.gain.value=0;
+      source.connect(filter);filter.connect(level);level.connect(ctx.destination);
+      source.start();
+      await ctx.resume();
+      if(active!==current)return;
+      if(ctx.state!=='running')throw new Error('Sonido no disponible');
+      level.gain.setTargetAtTime(.075,ctx.currentTime,.16);
+      store.set(key,'on');render(true,'Sonido ambiente activado.');
+    }catch(e){
+      if(current&&active!==current)return;
+      if(active)stop(false);
+      else if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+      render(false,'No se pudo iniciar el sonido. Toca para intentarlo de nuevo.');
+    }
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop(false);});
+  window.addEventListener('pagehide',()=>{if(active)stop(false);});
+})();
 
 // racha de visitas semanales
 (function(){
@@ -248,7 +299,7 @@ const E=[
 // fase lunar (aproximada)
 (function(){
   const P=29.530588853,age=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)%P+P)%P;
-  const ph=age/P,names=[[.03,'Luna nueva','🌑','Momento de fijar una intención nueva.'],[.22,'Luna creciente','🌒','Va creciendo lo que empiezas ahora.'],[.28,'Cuarto creciente','🌓','Toca pasar a la acción.'],[.47,'Gibosa creciente','🌔','Ajusta detalles, ya casi está.'],[.53,'Luna llena','🌕','Emociones altas y cosas que salen a la luz.'],[.72,'Gibosa menguante','🌖','Da las gracias por lo que ha llegado.'],[.78,'Cuarto menguante','🌗','Buena semana para soltar lo que pesa.'],[.97,'Luna menguante','🌘','Descansa y cierra pendientes.'],[1.01,'Luna nueva','🌑','Momento de fijar una intención nueva.']];
+  const ph=age/P,names=[[.03,'Luna nueva','●','Momento de fijar una intención nueva.'],[.22,'Luna creciente','☽','Va creciendo lo que empiezas ahora.'],[.28,'Cuarto creciente','◐','Toca pasar a la acción.'],[.47,'Gibosa creciente','◕','Ajusta detalles, ya casi está.'],[.53,'Luna llena','○','Emociones altas y cosas que salen a la luz.'],[.72,'Gibosa menguante','◕','Da las gracias por lo que ha llegado.'],[.78,'Cuarto menguante','◑','Buena semana para soltar lo que pesa.'],[.97,'Luna menguante','☾','Descansa y cierra pendientes.'],[1.01,'Luna nueva','●','Momento de fijar una intención nueva.']];
   const m=names.find(x=>ph<x[0]);
   $('moonicon').textContent=m[2];$('moonname').textContent=m[1];$('moontxt').textContent=m[3];
   const next=Date.now()+((P-age)%P||P)*864e5,nm=new Date(next);
