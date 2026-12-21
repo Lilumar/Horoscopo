@@ -181,12 +181,15 @@ main{padding-top:6px}
 .rail{overflow-x:auto;max-width:100%;overscroll-behavior-inline:contain;padding:2px 3px 7px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#6c5d9c #171a3a}
 .rail>*{scroll-snap-align:start}
 .quick-links.rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;margin-top:0}
-.signs.rail{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:30%;gap:7px;margin-top:0}
 .els.rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:55%}
 .motion-fx-row{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:3px}
 #motion-sound{min-height:44px;padding:7px 12px;font-size:12px}
 #motion-sound[aria-pressed=true]{border-color:var(--vio);color:var(--gold)}
-@media(min-width:700px){.signs.rail{grid-auto-columns:21%}.els.rail{grid-auto-columns:33%}}
+#signs{gap:8px}
+#signs .sign{min-height:76px;padding:8px 2px}
+#signs .sign small{font-size:9.5px;white-space:nowrap}
+@media(max-width:360px){#signs{grid-template-columns:repeat(3,minmax(0,1fr))}#signs .sign{min-height:67px;font-size:12px;padding:6px 2px}}
+@media(min-width:700px){#signs{grid-template-columns:repeat(6,minmax(0,1fr))}#signs .sign{min-height:86px}.els.rail{grid-auto-columns:33%}}
 </style>
 </head>
 <body>
@@ -316,8 +319,7 @@ main{padding-top:6px}
   <div class="kick panel-kicker" id="week-label"></div>
   <h1 tabindex="-1">Horóscopo semanal</h1>
   <p class="sub">Elige tu signo. Lo recordamos para tu próxima visita.</p>
-  <div class="rail-head"><p class="rail-hint">Desliza para ver los 12 signos</p><div class="rail-ctrl" data-controls="signs"><button class="btn" type="button" data-step="-1" aria-label="Desplazar a la izquierda" aria-controls="signs">‹</button><button class="btn" type="button" data-step="1" aria-label="Desplazar a la derecha" aria-controls="signs">›</button></div></div>
-  <div class="signs rail" id="signs" tabindex="0" role="region" aria-label="Doce signos, desplazamiento lateral"></div>
+  <div class="signs" id="signs" role="group" aria-label="Los 12 signos"></div>
 </section>
 <section class="app-panel" id="mi-signo" data-screen="mi-signo">
   <a class="back-link" href="#signos">‹ Ver los 12 signos</a>
@@ -590,7 +592,7 @@ const weekLabel=document.querySelector('#hoy .kick').textContent;
 $('week-label').textContent=weekLabel;
 S.forEach((s,i)=>{
   const b=document.createElement('a');b.className='sign';b.href='#'+signRoute(i);
-  b.innerHTML='<span aria-hidden="true" class="g">'+s[1]+'</span><b>'+s[0]+'</b><small>'+s[3]+'</small>';
+  b.innerHTML='<span aria-hidden="true" class="g">'+s[1]+'</span><b>'+s[0]+'</b><small>'+s[3].replace(' - ','–')+'</small>';
   box.appendChild(b);
   ['a','b'].forEach(id=>{const o=document.createElement('option');o.value=i;o.textContent=s[1]+' '+s[0];$(id).appendChild(o)});
 });
