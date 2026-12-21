@@ -102,7 +102,7 @@ main{padding-top:6px}
 .app-panel h2{font-size:21px}
 .app-panel>.sub,.panel-lead{margin-bottom:12px}
 .app-panel :is(h1,h2)[tabindex="-1"]:focus{outline:none}
-.app-nav{position:fixed;isolation:isolate;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#10132d;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left));box-shadow:0 -10px 28px #070a1c90}
+.app-nav{position:fixed;isolation:isolate;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:#10132d;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left));box-shadow:0 -10px 28px #070a1c90}
 .app-nav a{color:var(--mut);text-align:center;text-decoration:none;font-size:11px;font-weight:650;line-height:1.15;display:grid;justify-items:center;align-content:center;gap:3px;min-height:49px;border:1px solid transparent;border-radius:12px}
 .app-nav a span{display:block;color:inherit;font:19px/1 Georgia,serif}
 .app-nav a[aria-current=page]{color:var(--gold);background:#26214d;border-color:var(--line)}
@@ -244,6 +244,7 @@ main{padding-top:6px}
   <a href="#signos" data-nav="signos"><span aria-hidden="true">♈</span>Signos</a>
   <a href="#fases-luna" data-nav="fases-luna"><span aria-hidden="true">☾</span>Luna</a>
   <a href="#compatibilidad" data-nav="compatibilidad"><span aria-hidden="true">♡</span>Pareja</a>
+  <a href="#casas" data-nav="casas"><span aria-hidden="true">⌂</span>Casas</a>
   <a href="#guia" data-nav="guia"><span aria-hidden="true">◇</span>Guía</a>
 </nav>
 <main>
@@ -329,7 +330,6 @@ main{padding-top:6px}
 </div>
 
 <section class="app-panel" id="casas" data-screen="casas">
-  <a class="back-link" href="#guia">‹ Volver a la guía</a>
   <h1 tabindex="-1">Las 12 casas astrológicas</h1>
   <p class="sub">En astrología, cada casa representa un área de la vida. Toca una para ver qué abarca y un ejemplo.</p>
   <details class="card house-intro">
@@ -668,7 +668,7 @@ function route(withFocus){
   const screen=(target==='afinidad'&&!last)?$('compatibilidad'):target==='mi-signo'&&i<0?$('signos'):(screens.find(p=>p.id===target)||$('hoy'));
   if(i>=0)show(i);
   screens.forEach(p=>{p.hidden=p!==screen;});
-  const primary={carta:'hoy',casas:'guia','mi-signo':'signos',afinidad:'compatibilidad'}[screen.id]||screen.id;
+  const primary={carta:'hoy','mi-signo':'signos',afinidad:'compatibilidad'}[screen.id]||screen.id;
   navLinks.forEach(a=>{if(a.dataset.nav===primary)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(withFocus){const title=screen.querySelector('h1');if(title)title.focus({preventScroll:true});window.scrollTo(0,0);}
 }
