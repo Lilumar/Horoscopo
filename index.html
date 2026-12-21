@@ -92,51 +92,151 @@ footer{padding-top:20px;padding-bottom:calc(50px + env(safe-area-inset-bottom,0p
 footer a{color:var(--mut)}
 @media(min-width:620px){.signs{grid-template-columns:repeat(4,1fr)}.compat{grid-template-columns:1fr 1fr}.compat .full{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* App shell: one focused screen at a time. */
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));min-height:100dvh}
+header{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:12px;gap:10px}
+.logo{font-size:17px;text-decoration:none;white-space:nowrap}
+.streak{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding-top:6px}
+.app-panel{margin:0 0 16px}
+.app-panel>section,.app-panel>div>section{margin:16px 0}
+.app-panel h1{margin:7px 0 6px;font-size:clamp(30px,8vw,45px);line-height:1.1}
+.app-panel h2{font-size:21px}
+.app-panel>.sub,.panel-lead{margin-bottom:12px}
+.app-panel :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+.app-nav{position:fixed;isolation:isolate;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#10132d;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left));box-shadow:0 -10px 28px #070a1c90}
+.app-nav a{color:var(--mut);text-align:center;text-decoration:none;font-size:11px;font-weight:650;line-height:1.15;display:grid;justify-items:center;align-content:center;gap:3px;min-height:49px;border:1px solid transparent;border-radius:12px}
+.app-nav a span{display:block;color:inherit;font:19px/1 Georgia,serif}
+.app-nav a[aria-current=page]{color:var(--gold);background:#26214d;border-color:var(--line)}
+.app-nav a:focus-visible,.quick-link:focus-visible,.sign:focus-visible,.back-link:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.today-lead,.now-card{min-width:0;display:grid;align-content:start;gap:10px}
+.today-lead .sub,.now-card .sub{margin:0}
+.today-lead .kick,.panel-kicker{font-size:11px;margin:0}
+.today-lead h1{margin:0}
+.today-lead p{margin:0}
+.now-card{margin:12px 0 0}
+.now-card>.card{padding:13px 15px;gap:6px;font-size:14px}
+.today-card-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.today-card-label .sub{font-size:12px}
+.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.quick-link{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:9px 10px;text-decoration:none;color:var(--tx);min-height:60px;line-height:1.2}
+.quick-link .icon{color:var(--gold);font:23px/1 Georgia,serif;min-width:18px;text-align:center}
+.quick-link b{display:block;color:var(--gold);font-size:13px}
+.quick-link small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+.sound{margin-top:12px;text-align:center;gap:2px}
+.sound .btn{font-size:12px;padding:8px 11px}
+.sound small{font-size:11px;min-height:0}
+.astral-note{font-size:11px;padding-top:0;padding-bottom:8px;opacity:.82}
+.app-panel .card{border-radius:15px}
+.signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.sign{display:grid;place-items:center;gap:2px;min-width:0;padding:7px 1px;line-height:1.2;text-decoration:none;font-size:12px;border-radius:13px}
+.sign .g{font-size:23px;line-height:1.13}.sign small{font-size:9px}
+.sign[data-saved=true]{border-color:var(--vio);background:#26214d}
+.back-link{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:13px;text-underline-offset:3px;margin-bottom:3px}
+#reading{display:block;margin:9px 0 0;padding:14px;font-size:14px}
+#reading h1{font-size:30px;margin-top:0}
+#reading p{margin:8px 0}
+#reading .area,#result .area{margin-top:8px}
+#reading .lucky{margin-top:8px}
+.app-panel .row{margin-top:8px}
+#reading .btn,.result-actions .btn{min-height:44px;font-size:13px}
+.lunar .moon-strip{padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin:10px 0}
+.moon-strip .big{font:30px/1 Georgia,serif;color:var(--gold)}
+.moon-strip b,.moon-strip small{display:block}.moon-strip small{color:var(--mut);font-size:13px}
+.lunar details,.guide-fold{margin-top:8px}
+.lunar .card{padding:13px 14px}
+.guide-fold>summary{cursor:pointer;padding:7px 0;min-height:40px;color:var(--gold);font-weight:650}
+.guide-fold>.countdown{margin-top:10px;text-align:left}.guide-fold>.countdown small{display:block;color:var(--mut);font-size:13px}
+.guide-fold>.countdown small[hidden]{display:none!important}
+#fases-luna .guide-fold h3{margin-top:9px}
+.app-panel .tarot{padding:14px}
+.app-panel .tcard{width:126px;height:186px;margin-top:0}.app-panel .front .s{font-size:49px}
+.compat label{font-size:13px;color:var(--mut)}
+.compat .cta{margin:0;min-height:44px}
+#result{display:block;padding:14px;font-size:14px}
+#score{font-size:37px}
+#result h1{font-size:27px}
+@media(max-width:350px){.sign{font-size:10px}.sign small{font-size:8px}.quick-link{padding:8px 6px}.quick-link .icon{font-size:18px}.streak{max-width:155px}}
+@media(min-width:700px){
+  body{padding-bottom:0}
+  header{padding-top:18px}
+  .app-nav{position:sticky;top:0;inset-inline:auto;bottom:auto;max-width:724px;margin:0 auto 12px;border:1px solid var(--line);border-radius:15px;box-shadow:none;padding:5px}
+  .app-nav a{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;min-height:43px}
+  #hoy:not([hidden]){display:grid;grid-template-columns:.93fr 1.07fr;align-items:start;gap:14px 22px}
+  #hoy .now-card{margin:0}
+  #hoy .sound{grid-column:1/-1;margin:0}
+  .quick-link{min-height:68px}
+  .now-card>.card{min-height:106px}
+  .app-panel .sign{padding:11px 5px;font-size:14px}.app-panel .sign small{font-size:10px}
+  .sky{max-width:480px}
+}
+.rail-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.rail-hint{color:var(--mut);font-size:11px;margin:0}
+.rail-ctrl{display:flex;gap:5px}
+.rail-ctrl button{min-width:44px;min-height:44px;padding:3px 8px;border-radius:11px;font-size:19px;line-height:1}
+.rail-ctrl button:disabled{opacity:.40;cursor:default}
+.rail-ctrl button:focus-visible,.rail:focus-visible,#motion-sound:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.rail{overflow-x:auto;max-width:100%;overscroll-behavior-inline:contain;padding:2px 3px 7px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#6c5d9c #171a3a}
+.rail>*{scroll-snap-align:start}
+.quick-links.rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;margin-top:0}
+.signs.rail{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:30%;gap:7px;margin-top:0}
+.els.rail{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:55%}
+.motion-fx-row{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:3px}
+#motion-sound{min-height:44px;padding:7px 12px;font-size:12px}
+#motion-sound[aria-pressed=true]{border-color:var(--vio);color:var(--gold)}
+@media(min-width:700px){.signs.rail{grid-auto-columns:21%}.els.rail{grid-auto-columns:33%}}
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
-<header><span class="logo">✦ ASTRAL</span><span class="streak" id="streak">✦ Primera visita</span></header>
+<header><a class="logo" href="#hoy">✦ ASTRAL</a><span class="streak" id="streak">✦ Primera visita</span></header>
+<nav class="app-nav" aria-label="Secciones de Astral">
+  <a href="#hoy" data-nav="hoy"><span aria-hidden="true">✦</span>Hoy</a>
+  <a href="#signos" data-nav="signos"><span aria-hidden="true">♈</span>Signos</a>
+  <a href="#fases-luna" data-nav="fases-luna"><span aria-hidden="true">☾</span>Luna</a>
+  <a href="#compatibilidad" data-nav="compatibilidad"><span aria-hidden="true">♡</span>Pareja</a>
+  <a href="#guia" data-nav="guia"><span aria-hidden="true">◇</span>Guía</a>
+</nav>
 <main>
-<div class="hero">
-  <div class="kick">Semana del 21 al 27 dic · 2026</div>
-  <h1>Lo que dicen los astros esta semana</h1>
-  <p>Tu horóscopo semanal, la energía de cada día y la compatibilidad con quien tú quieras. Se renueva cada lunes.</p>
-  <a class="cta" href="#signos">Leer mi horóscopo</a>
+<section class="app-panel" id="hoy" data-screen="hoy">
+  <div class="today-lead">
+    <div class="kick">Semana del 21 al 27 dic · 2026</div>
+    <h1 tabindex="-1">Tu cielo de hoy</h1>
+    <p class="sub">Tu horóscopo, la carta del día y las fases de la Luna.</p>
+    <div class="rail-head"><p class="rail-hint">Desliza para ver más</p><div class="rail-ctrl" data-controls="quick-rail"><button class="btn" type="button" data-step="-1" aria-label="Desplazar a la izquierda" aria-controls="quick-rail">‹</button><button class="btn" type="button" data-step="1" aria-label="Desplazar a la derecha" aria-controls="quick-rail">›</button></div></div>
+    <div class="quick-links rail" id="quick-rail" tabindex="0" role="region" aria-label="Accesos rápidos, desplazamiento lateral">
+      <a class="quick-link" id="my-reading" href="#signos"><span class="icon" aria-hidden="true">♈</span><span><b>Mi horóscopo</b><small id="my-reading-sub">Elige tu signo</small></span></a>
+      <a class="quick-link" href="#carta"><span class="icon" aria-hidden="true">◇</span><span><b>Carta del día</b><small>Descubre tu carta</small></span></a>
+      <a class="quick-link" href="#fases-luna"><span class="icon" aria-hidden="true">☾</span><span><b>Fases lunares</b><small>Próximas fechas</small></span></a>
+      <a class="quick-link" href="#compatibilidad"><span class="icon" aria-hidden="true">♡</span><span><b>Compatibilidad</b><small>Compara dos signos</small></span></a>
+    </div>
+  </div>
+  <section class="now-card" aria-labelledby="energy-title">
+    <div class="today-card-label"><h2 id="energy-title">Tu energía de hoy</h2><p class="sub" id="todaydate"></p></div>
+    <div class="card today" id="today"></div>
+  </section>
   <div class="sound">
     <div class="hero-tools">
       <button class="btn" id="sound" type="button" aria-pressed="false" aria-describedby="sound-note" hidden><span aria-hidden="true">♪</span> <span id="sound-label">Activar sonido</span></button>
       <button class="btn" id="install" type="button" aria-controls="install-guide" aria-expanded="false" hidden>Instalar Astral</button>
     </div>
     <small id="sound-note" role="status"></small>
+    <div class="motion-fx-row"><button class="btn" id="motion-sound" type="button" aria-pressed="false" hidden>Sonidos de movimiento: no</button></div>
     <div class="card" id="install-guide" hidden>
       <b>Añade Astral a tu pantalla de inicio</b>
       <p id="install-steps"></p>
     </div>
     <p id="offline-note" role="status" hidden>Sin conexión. Estás viendo la última versión guardada.</p>
   </div>
-</div>
-
+</section>
 <div class="ad" data-slot="top">Espacio publicitario</div>
 
-<section>
-  <h2>Tu energía de hoy</h2>
-  <p class="sub" id="todaydate"></p>
-  <div class="card today" id="today"></div>
-</section>
-
-<section>
-  <h2>El cielo de la semana</h2>
-  <p class="sub">Alineación y fase lunar, en lenguaje claro.</p>
-  <div class="sky">
-    <div class="card"><span class="big">☉</span><b id="sunname">De Sagitario a Capricornio</b><small>El solsticio del 21 marca el cambio en el zodiaco tropical. Esta semana, menos promesas y más pasos concretos.</small></div>
-    <div class="card"><span class="big" id="moonicon">☾</span><b id="moonname">Luna menguante</b><small id="moontxt">Buena semana para soltar lo que pesa.</small></div>
-    <div class="card countdown"><b id="cd">Próxima luna nueva</b><small id="cd-note" hidden></small><a href="#fases-luna">Ver las fases de la Luna</a></div>
-  </div>
-</section>
-
-<section id="fases-luna" class="lunar">
-  <h2>Fases de la Luna</h2>
+<section id="fases-luna" class="lunar app-panel" data-screen="fases-luna">
+  <div class="kick panel-kicker">El cielo de la semana</div>
+  <h1 tabindex="-1">Fases de la Luna</h1>
+  <div class="card moon-strip"><span class="big" id="moonicon">☾</span><div><b id="moonname">Luna menguante</b><small id="moontxt">Buena semana para soltar lo que pesa.</small></div></div>
   <p class="sub">La Luna no cambia de forma. Lo que cambia es la parte iluminada que vemos desde la Tierra.</p>
   <div class="card">
     <h3>Las próximas fases</h3>
@@ -156,12 +256,21 @@ footer a{color:var(--mut)}
       </ol>
     </details>
   </div>
+  <details class="card guide-fold">
+    <summary>El cielo de la semana</summary>
+    <div class="sky"><div class="card"><span class="big">☉</span><b id="sunname">De Sagitario a Capricornio</b><small>El solsticio del 21 marca el cambio en el zodiaco tropical. Esta semana, menos promesas y más pasos concretos.</small></div></div>
+    <div class="card countdown"><b id="cd">Próxima luna nueva</b><small id="cd-note" hidden></small></div>
+  </details>
 </section>
 
+<div class="app-panel" id="guia" data-screen="guia">
+  <div class="kick panel-kicker">Aprende astrología</div>
+  <h1 tabindex="-1">Guía astral</h1>
 <section>
   <h2>Los cuatro elementos</h2>
   <p class="sub">Cada signo pertenece a un elemento. Así se comportan.</p>
-  <div class="els">
+  <div class="rail-head"><p class="rail-hint">Desliza para ver los elementos</p><div class="rail-ctrl" data-controls="elements-rail"><button class="btn" type="button" data-step="-1" aria-label="Desplazar a la izquierda" aria-controls="elements-rail">‹</button><button class="btn" type="button" data-step="1" aria-label="Desplazar a la derecha" aria-controls="elements-rail">›</button></div></div>
+  <div class="els rail" id="elements-rail" tabindex="0" role="region" aria-label="Cuatro elementos, desplazamiento lateral">
     <div class="card"><span class="g" style="color:#ff9a4d">●</span><b>Fuego</b><small>Impulso, entusiasmo y ganas de liderar. Se encienden rápido y se apagan si nadie los escucha.</small><div class="sg">Aries · Leo · Sagitario</div></div>
     <div class="card"><span class="g" style="color:#7fd68a">●</span><b>Tierra</b><small>Constancia, práctica y cuerpo. Construyen despacio y lo que hacen dura.</small><div class="sg">Tauro · Virgo · Capricornio</div></div>
     <div class="card"><span class="g" style="color:#8fd3ff">●</span><b>Aire</b><small>Ideas, palabras y vínculos. Necesitan hablar, aprender y moverse libres.</small><div class="sg">Géminis · Libra · Acuario</div></div>
@@ -190,9 +299,11 @@ footer a{color:var(--mut)}
     </ol>
   </details>
 </section>
+</div>
 
-<section>
-  <h2>Tu carta del día</h2>
+<section class="app-panel" id="carta" data-screen="carta">
+  <a class="back-link" href="#hoy">‹ Volver a Hoy</a>
+  <h1 tabindex="-1">Tu carta del día</h1>
   <p class="sub">Piensa en una pregunta, toca la carta y descubre su mensaje. Una carta por día.</p>
   <div class="card tarot">
     <button class="tcard" id="tcard" type="button" aria-label="Girar la carta"><div class="tin"><div class="face back">✦</div><div class="face front"><span class="n" id="tn"></span><span class="s" id="ts"></span><span class="t" id="tt"></span></div></div></button>
@@ -201,38 +312,47 @@ footer a{color:var(--mut)}
   </div>
 </section>
 
-<section id="signos">
-  <h2>Horóscopo semanal</h2>
-  <p class="sub">Toca tu signo. Lo recordamos para tu próxima visita.</p>
-  <div class="signs" id="signs"></div>
-  <div class="card" id="reading" aria-live="polite"></div>
+<section class="app-panel" id="signos" data-screen="signos">
+  <div class="kick panel-kicker" id="week-label"></div>
+  <h1 tabindex="-1">Horóscopo semanal</h1>
+  <p class="sub">Elige tu signo. Lo recordamos para tu próxima visita.</p>
+  <div class="rail-head"><p class="rail-hint">Desliza para ver los 12 signos</p><div class="rail-ctrl" data-controls="signs"><button class="btn" type="button" data-step="-1" aria-label="Desplazar a la izquierda" aria-controls="signs">‹</button><button class="btn" type="button" data-step="1" aria-label="Desplazar a la derecha" aria-controls="signs">›</button></div></div>
+  <div class="signs rail" id="signs" tabindex="0" role="region" aria-label="Doce signos, desplazamiento lateral"></div>
+</section>
+<section class="app-panel" id="mi-signo" data-screen="mi-signo">
+  <a class="back-link" href="#signos">‹ Ver los 12 signos</a>
+  <div class="card" id="reading"></div>
 </section>
 
 <div class="ad" data-slot="mid">Espacio publicitario</div>
 
-<section>
-  <h2>Compatibilidad de pareja</h2>
+<section class="app-panel" id="compatibilidad" data-screen="compatibilidad">
+  <div class="kick panel-kicker">Dos signos</div>
+  <h1 tabindex="-1">Compatibilidad</h1>
   <p class="sub">Elige dos signos y mira cómo encajan en amor, amistad y convivencia.</p>
   <div class="card compat">
     <label>Tu signo<select id="a"></select></label>
     <label>Su signo<select id="b"></select></label>
     <button class="cta full" id="go" type="button" style="margin:4px 0 0">Ver compatibilidad</button>
-    <div id="result" class="full">
+  </div>
+</section>
+<section class="app-panel" id="afinidad" data-screen="afinidad">
+  <a class="back-link" href="#compatibilidad">‹ Cambiar signos</a>
+  <div class="card result-actions" id="result">
+      <h1 tabindex="-1" id="rtitle"></h1>
       <div id="score">0%</div>
-      <div class="meter"><i id="bar"></i></div>
-      <h3 id="rtitle" style="margin:8px 0 4px;font:600 20px Georgia,serif"></h3>
+      <div class="meter" aria-hidden="true"><i id="bar"></i></div>
       <p id="rtxt" style="margin:0"></p>
       <div class="area"><b>Amor</b><span id="rlove"></span></div>
       <div class="area"><b>Amistad</b><span id="rfr"></span></div>
       <div class="area"><b>Consejo</b><span id="rtip"></span></div>
       <div class="row"><button class="btn" id="share" type="button">Copiar para compartir</button><span id="copied" style="color:var(--mut);align-self:center;font-size:13px"></span></div>
-    </div>
   </div>
 </section>
 
 <div class="ad" data-slot="bottom">Espacio publicitario</div>
 </main>
-<footer>
+<footer class="astral-note">
   Astral es un servicio de entretenimiento. Los horóscopos no sustituyen el consejo médico, legal ni económico.<br>
   Se renueva cada lunes.
 </footer>
@@ -462,22 +582,44 @@ const lunarEvents=[
   }
 })();
 
-// signos
+// Signos y pantallas. Los enlaces conservan el botón Atrás del navegador.
 const box=$('signs');
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const signRoute=i=>'signo-'+slug(S[i][0]);
+const weekLabel=document.querySelector('#hoy .kick').textContent;
+$('week-label').textContent=weekLabel;
 S.forEach((s,i)=>{
-  const b=document.createElement('button');b.className='sign';b.type='button';b.setAttribute('aria-pressed','false');
-  b.innerHTML='<span class="g">'+s[1]+'</span>'+s[0]+'<br><small>'+s[3]+'</small>';
-  b.onclick=()=>show(i,true);box.appendChild(b);
+  const b=document.createElement('a');b.className='sign';b.href='#'+signRoute(i);
+  b.innerHTML='<span aria-hidden="true" class="g">'+s[1]+'</span><b>'+s[0]+'</b><small>'+s[3]+'</small>';
+  box.appendChild(b);
   ['a','b'].forEach(id=>{const o=document.createElement('option');o.value=i;o.textContent=s[1]+' '+s[0];$(id).appendChild(o)});
 });
-function show(i,scroll){
-  const s=S[i];store.set('astral_sign',i);
-  [...box.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
-  const r=$('reading');r.style.display='block';
-  r.innerHTML='<h3>'+s[1]+' '+s[0]+'</h3><div class="dates">'+s[2]+' · '+s[3]+'</div><div class="stars5">'+'★'.repeat(s[7])+'☆'.repeat(5-s[7])+' <span style="color:var(--mut);font-size:13px;letter-spacing:0">energía de la semana</span></div><p>'+s[4]+'</p><div class="area"><b>Amor</b>'+s[5]+'</div><div class="area"><b>Trabajo y dinero</b>'+s[6]+'</div><div class="lucky"><span class="pill">Número: '+s[8]+'</span><span class="pill">Color: '+s[9]+'</span></div><div class="area"><b>Consejo</b>'+s[10]+'</div><div class="row"><button class="btn" type="button" onclick="document.getElementById(\'a\').value='+i+';document.getElementById(\'go\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">Ver mi compatibilidad</button></div>';
-  if(scroll)r.scrollIntoView({behavior:'smooth',block:'nearest'});
+function markSign(i){
+  const s=S[i];
+  [...box.children].forEach((c,j)=>{c.dataset.saved=String(j===i);});
+  $('my-reading').href='#'+signRoute(i);
+  $('my-reading-sub').textContent=s[0]+' · esta semana';
+  $('my-reading').querySelector('.icon').textContent=s[1];
 }
-const saved=store.get('astral_sign');if(saved!==null&&S[+saved]){$('a').value=+saved;show(+saved,false)}
+function show(i){
+  const s=S[i];store.set('astral_sign',i);markSign(i);
+  const r=$('reading');
+  r.innerHTML='<div class="kick panel-kicker">'+weekLabel+'</div><h1 tabindex="-1">'+s[1]+' '+s[0]+'</h1><div class="dates">'+s[2]+' · '+s[3]+'</div><div class="stars5">'+'★'.repeat(s[7])+'☆'.repeat(5-s[7])+' <span style="color:var(--mut);font-size:13px;letter-spacing:0">energía de la semana</span></div><p>'+s[4]+'</p><div class="area"><b>Amor</b>'+s[5]+'</div><div class="area"><b>Trabajo y dinero</b>'+s[6]+'</div><div class="lucky"><span class="pill">Número: '+s[8]+'</span><span class="pill">Color: '+s[9]+'</span></div><div class="area"><b>Consejo</b>'+s[10]+'</div><div class="row"><button class="btn" type="button">Ver mi compatibilidad</button></div>';
+  r.querySelector('button').onclick=()=>{$('a').value=i;location.hash='compatibilidad';};
+}
+const saved=store.get('astral_sign');if(saved!==null&&S[+saved]){$('a').value=+saved;markSign(+saved)}
+const screens=[...document.querySelectorAll('[data-screen]')];
+const navLinks=[...document.querySelectorAll('[data-nav]')];
+function route(withFocus){
+  const key=location.hash.slice(1),i=S.findIndex((s,i)=>signRoute(i)===key);
+  const target=i>=0?'mi-signo':key;
+  const screen=(target==='afinidad'&&!last)?$('compatibilidad'):target==='mi-signo'&&i<0?$('signos'):(screens.find(p=>p.id===target)||$('hoy'));
+  if(i>=0)show(i);
+  screens.forEach(p=>{p.hidden=p!==screen;});
+  const primary={carta:'hoy','mi-signo':'signos',afinidad:'compatibilidad'}[screen.id]||screen.id;
+  navLinks.forEach(a=>{if(a.dataset.nav===primary)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  if(withFocus){const title=screen.querySelector('h1');if(title)title.focus({preventScroll:true});window.scrollTo(0,0);}
+}
 
 // compatibilidad
 const el=i=>S[i][2];
@@ -506,7 +648,6 @@ $('go').onclick=()=>{
   const i=+$('a').value,j=+$('b').value,v=compat(i,j);
   const ks=[el(i),el(j)].sort();const key=ks.join('-');
   const info=kind[key]||kind[ks.reverse().join('-')];
-  $('result').style.display='block';
   $('score').textContent=v+'%';$('bar').style.width='0';
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('bar').style.width=v+'%'));
   $('rtitle').textContent=S[i][1]+' '+S[i][0]+' + '+S[j][1]+' '+S[j][0]+': '+info[0];
@@ -516,12 +657,86 @@ $('go').onclick=()=>{
   $('rtip').textContent=tips[(i+j)%tips.length];
   last=S[i][0]+' + '+S[j][0]+': '+v+'% de compatibilidad en Astral';
   $('copied').textContent='';
-  $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  location.hash='afinidad';
 };
 $('share').onclick=async()=>{
-  try{await navigator.clipboard.writeText(last+' '+location.href);$('copied').textContent='Copiado'}catch(e){$('copied').textContent=last}
+  try{await navigator.clipboard.writeText(last+' '+new URL('./#compatibilidad',location.href).href);$('copied').textContent='Copiado'}catch(e){$('copied').textContent=last}
 };
 
+
+window.addEventListener('hashchange',()=>route(true));
+route(false);
+
+// Desplazamiento nativo más botones accesibles; no cambia el gesto de volver del navegador.
+const railControls=[...document.querySelectorAll('[data-controls]')];
+railControls.forEach(group=>{
+  const rail=$(group.dataset.controls),[prev,next]=group.querySelectorAll('button');
+  function update(){prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2;}
+  function move(direction){
+    const step=(rail.firstElementChild?.offsetWidth||140)+8;
+    rail.scrollBy({left:direction*step,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }
+  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+  rail.addEventListener('scroll',update,{passive:true});
+  rail.addEventListener('keydown',event=>{
+    if(event.target!==rail||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();move(event.key==='ArrowRight'?1:-1);
+  });
+  if(window.ResizeObserver)new ResizeObserver(update).observe(rail);
+  window.addEventListener('hashchange',update);
+  update();
+});
+
+// Campanillas de interfaz, desactivadas por defecto y aparte del ambiente continuo.
+(function(){
+  const Audio=window.AudioContext||window.webkitAudioContext,b=$('motion-sound');
+  if(!Audio)return;
+  let ctx=null,enabled=false,recent=-Infinity,touch=null;
+  b.hidden=false;
+  function stop(){const old=ctx;ctx=null;if(old&&old.state!=='closed')old.close().catch(()=>{});}
+  async function chime(kind){
+    if(!enabled||document.hidden||performance.now()-recent<125)return;
+    recent=performance.now();
+    try{
+      if(!ctx||ctx.state==='closed')ctx=new Audio();
+      const c=ctx;if(c.state!=='running')await c.resume();
+      if(c!==ctx||!enabled||c.state!=='running')return;
+      const t=c.currentTime,base=kind==='slide'?587:kind==='ready'?494:659;
+      [[1,.034,.18],[2.36,.010,.11],[3.16,.005,.075]].forEach(([ratio,volume,decay])=>{
+        const o=c.createOscillator(),g=c.createGain();
+        o.frequency.value=base*ratio;g.gain.setValueAtTime(.0001,t);
+        g.gain.exponentialRampToValueAtTime(volume,t+.014);
+        g.gain.exponentialRampToValueAtTime(.0001,t+decay);
+        o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+decay+.02);
+      });
+    }catch(e){}
+  }
+  b.addEventListener('click',()=>{
+    enabled=!enabled;b.setAttribute('aria-pressed',String(enabled));
+    b.textContent='Sonidos de movimiento: '+(enabled?'sí':'no');
+    if(enabled)chime('ready');else stop();
+  });
+  document.addEventListener('click',event=>{
+    if(!event.isTrusted||!event.target.closest)return;
+    const target=event.target.closest('a[href^="#"],summary,#go,#tcard,#reading button,[data-step]');
+    if(target&&!target.disabled)chime(target.hasAttribute('data-step')?'slide':'open');
+  });
+  document.querySelectorAll('.rail').forEach(rail=>{
+    rail.addEventListener('touchstart',event=>{
+      const p=event.touches[0];touch={x:p.clientX,y:p.clientY,left:rail.scrollLeft};
+    },{passive:true});
+    rail.addEventListener('touchend',event=>{
+      if(!touch)return;
+      const p=event.changedTouches[0];
+      if(p&&Math.abs(p.clientX-touch.x)>25&&Math.abs(p.clientX-touch.x)>Math.abs(p.clientY-touch.y)&&Math.abs(touch.left-rail.scrollLeft)>3)chime('slide');
+      touch=null;
+    },{passive:true});
+    rail.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+    rail.addEventListener('keydown',event=>{if(event.target===rail&&['ArrowLeft','ArrowRight'].includes(event.key))chime('slide');});
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  window.addEventListener('pagehide',stop);
+})();
 
 // carta del día
 const T=[
